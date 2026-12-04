@@ -44,6 +44,7 @@ table.t th{font-size:12px;color:var(--mute);border-top:0;background:var(--soft)}
 .ltr b.E{background:var(--okbg);border-color:var(--accent)}.ltr b.S{background:var(--soft)}.ltr b.H{background:var(--badbg);border-color:var(--bad)}
 .adv{font-weight:700}.adv.up{color:var(--accent)}.adv.dn{color:var(--bad)}
 svg.sp{display:block}svg.sp rect{fill:var(--accent)}svg.sp .lo{fill:var(--bad)}svg.sp line{stroke:var(--line);stroke-width:1}
+.mbox{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px}.mbox>summary{cursor:pointer;padding:12px 0;font-family:var(--disp);font-weight:800;font-size:22px;text-transform:uppercase;display:flex;align-items:center;gap:10px;list-style:none}.mbox>summary::-webkit-details-marker{display:none}.mbox>summary::after{content:"▸";margin-left:auto;color:var(--mute)}.mbox[open]>summary::after{content:"▾"}.mbox[open]{padding-bottom:12px}.mnew{white-space:nowrap;background:var(--bad);color:#fff;border-radius:999px;font:700 13px var(--body);padding:3px 9px;text-transform:none}.mbar{display:flex;justify-content:flex-end}.msg.un{border-color:var(--bad);border-width:2px}.msg .nw{background:var(--bad);color:#fff;border-radius:6px;font:700 11px var(--body);padding:1px 6px;margin-left:6px}
 .msg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
 .msg b{font-family:var(--disp);font-size:18px;text-transform:uppercase}.msg small{color:var(--mute)}
 .lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
@@ -57,6 +58,7 @@ details.ph2 summary{cursor:pointer;font-weight:700;margin:6px 0}
 <div id="gate" hidden><p>Enter your coach passcode.</p><div class="bar"><input type="password" id="pc" autocomplete="off" aria-label="Passcode"><button class="btn" id="go" type="button">Open</button></div></div>
 <div id="app" hidden>
 <div class="bar"><button class="btn o" id="rf" type="button">Refresh</button><span class="sub" id="up"></span></div>
+<details id="mbox" class="mbox"><summary><span class="mt">💬 Messages</span><span id="mnew" class="mnew" hidden></span></summary><div class="mbar"><button class="btn o" id="mread" type="button" hidden>Mark all read</button></div><div id="msgs"></div></details>
 <div id="nd"></div>
 <h2>Everyone today</h2><p class="hint">Tap a name for the full 28-day history.</p>
 <div id="nudge"></div><div id="pls"></div>
@@ -65,7 +67,6 @@ details.ph2 summary{cursor:pointer;font-weight:700;margin:6px 0}
 <div id="wts"></div></div>
 <div id="tsec" hidden><h2>Trends</h2><p class="hint">Last 7 check-ins, oldest to newest. Red bars are low sleep, low rested, or a very hard workout.</p>
 <div id="trn"></div></div>
-<h2>Messages from players</h2><div id="msgs"></div>
 <details class="ph2"><summary>Phone numbers (saved only on this device)</summary><p class="hint">Used for the Text buttons. Nothing is sent anywhere.</p><div id="phs"></div></details>
 </div><div id="er"></div></div>
 <script>
@@ -178,7 +179,11 @@ function render(j){LAST=j;const ti=todayIdx(),map={},now=new Date();
   const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):'';
   return '<tr><td><b>'+esc(n)+'</b></td><td>'+spark(sl,10,v=>v<=5)+''+(sl.length?'<span class="sub">avg '+avg(sl)+'</span>':'')+'</td><td>'+spark(rs,5,v=>v<=2)+''+(rs.length?'<span class="sub">avg '+avg(rs)+'</span>':'')+'</td><td>'+spark(hd,10,v=>v>=9)+''+(hd.length?'<span class="sub">avg '+avg(hd)+'</span>':'')+'</td></tr>'}).join('')+'</table>'}
  const ms=j.msgs.slice().sort((a,b)=>new Date(b.u)-new Date(a.u));
- $('msgs').innerHTML=ms.length?ms.map(m=>'<div class="msg"><b>'+esc(m.p)+'</b> <small>'+dlab(m.d+(OFF[m.p]||0))+'</small><div>'+esc(m.m)+'</div></div>').join(''):'<div class="sub">No messages yet.</div>';
+ const seen=+(ls('coach-msg-seen')||0),mt=m=>+new Date(m.u)||0,newest=ms.reduce((a,m)=>Math.max(a,mt(m)),0),un=ms.filter(m=>mt(m)>seen).length;
+ $('msgs').innerHTML=ms.length?ms.map(m=>'<div class="msg'+(mt(m)>seen?' un':'')+'"><b>'+esc(m.p)+'</b>'+(mt(m)>seen?'<span class="nw">NEW</span>':'')+' <small>'+dlab(m.d+(OFF[m.p]||0))+'</small><div>'+esc(m.m)+'</div></div>').join(''):'<div class="sub">No messages yet.</div>';
+ const mb=$('mbox'),mn=$('mnew'),mr=$('mread');mn.textContent=un+' new';mn.hidden=!un;mr.hidden=!un;mb.open=un>0;
+ const markRead=()=>{if(newest>(+(ls('coach-msg-seen')||0)))ls('coach-msg-seen',String(newest));mn.hidden=true;mr.hidden=true;document.querySelectorAll('#msgs .msg.un').forEach(d=>{d.classList.remove('un');const t=d.querySelector('.nw');if(t)t.remove()})};
+ mr.onclick=()=>{markRead();mb.open=false};mb.ontoggle=()=>{if(!mb.open&&un)markRead()};
  renderPhones();bindAdd()}
 $('go').onclick=()=>{CODE=$('pc').value.trim();if(!CODE)return;ls('coach-code',CODE);load()};
 $('pc').addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click()});

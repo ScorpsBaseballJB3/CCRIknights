@@ -140,6 +140,16 @@ details.how2[open] summary::after{content:"–"}
 .setup .sh2{font:800 17px var(--display);text-transform:uppercase;color:var(--gold)}
 .setup svg{display:block;width:100%;max-width:340px;margin:6px auto}
 .setup ol{margin:4px 0 0;padding-left:20px;color:var(--silver);font-size:14px}
+.hsc{background:linear-gradient(135deg,#1b3324,#0f1b14);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;text-align:left}
+.hsc .t{font:800 20px var(--display);text-transform:uppercase;color:var(--gold)}
+.hsc p{margin:2px 0 8px;color:var(--silver);font-size:14px;text-align:left}
+.hsc ol{margin:4px 0 0;padding-left:20px;color:var(--fg);font-size:15px}
+.hsc li{margin:3px 0}
+.hsw>b{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.hso{margin-top:8px;font-size:14px;color:var(--muted)}
+.hso summary{cursor:pointer;font-weight:600}
+.hso ol{color:var(--silver);font-size:14px}
+.ico{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 5px;font-size:12px}
 [hidden]{display:none!important}
 
 /* ---------- setup ---------- */
@@ -197,6 +207,7 @@ details.how2[open] summary::after{content:"–"}
     </div>
   </header>
 
+  <div id="hs"></div>
   <div class="prog" id="prog"></div>
 
   <div class="weeks" id="weeks"></div>
@@ -528,6 +539,19 @@ function txtBody(kind){
   return "Hey Coach, it's Bryson. ";
 }
 
+// ================= home screen tip =================
+const STANDALONE = (()=>{try{return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone===true}catch(e){return false}})();
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+function hsHTML(full){
+  const ios = `<li>Tap the <b>Share</b> button <span class="ico">⬆︎</span> (bottom of Safari, or the ••• menu first)</li><li>Scroll down, tap <b>Add to Home Screen</b></li><li>Tap <b>Add</b>. The CCRI logo shows up on your home screen.</li>`;
+  const and = `<li>Tap the <b>⋮</b> menu (top right in Chrome)</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b>)</li><li>Tap <b>Add</b>. The CCRI logo shows up on your home screen.</li>`;
+  return `<div class="hsc"><div class="t">📲 Save this to your home screen</div><p>Opens like an app, one tap every day.</p>
+    <div class="hsw"><b>${IOS?"iPhone":"Android"}</b><ol>${IOS?ios:and}</ol></div>
+    <details class="hso"><summary>${IOS?"Android":"iPhone"} instead?</summary><ol>${IOS?and:ios}</ol></details>
+    ${full?`<button class="back" type="button" data-hsdone="1">Got it, hide this</button>`:""}</div>`;
+}
+function renderHS(){const el=document.getElementById("hs"); if(!el) return; el.innerHTML = (!STANDALONE && !store.get("hsdone",false)) ? hsHTML(true) : "";}
+
 // ================= main render =================
 let wk=0, sel=null, openSteps=new Set(), openFor=null, openHow=new Set(), STEPKEYS=[];
 function dates(){const a=[];for(let i=0;i<LEN;i++)a.push(addDays(cfg.start,i));return a}
@@ -540,7 +564,7 @@ function init(){
   document.getElementById("txtMain").href = smsHref(txtBody());
   renderAll();
 }
-function renderAll(){ renderTop(); render(); }
+function renderAll(){ renderHS(); renderTop(); render(); }
 function renderTop(){
   document.getElementById("hsub").textContent = "Outfield throwing + arm care · "+fmt(cfg.start)+" – "+fmt(END());
   const all = dates(), done = all.filter(dayDone).length, pct = done/LEN;
@@ -633,6 +657,7 @@ document.getElementById("main").addEventListener("click",e=>{
   const d = e.target.closest(".d"); if(d){sel=d.dataset.d; render(); return}
   const r = e.target.closest(".rest"); if(r){startRest(r); return}
   const hb = e.target.closest("[data-how]"); if(hb){e.preventDefault(); const k=hb.dataset.how; openHow.has(k)?openHow.delete(k):openHow.add(k); renderDay(); return}
+  if(e.target.closest("[data-hsdone]")){store.set("hsdone",true); renderHS(); return}
   const nf = e.target.closest("[data-nofield]"); if(nf){nofield[sel]=!nofield[sel]; store.set("nofield",nofield); if(checks[sel]){delete checks[sel].throw; store.set("checks",checks)} renderAll(); return}
   const fo = e.target.closest("[data-fourth]"); if(fo){cfg.fourth=+fo.dataset.fourth; store.set("cfg",cfg); renderAll(); return}
   const f = e.target.closest("[data-feel]"); if(f){const v=+f.dataset.feel; feel[sel]=feel[sel]===v?0:v; store.set("feel",feel); if(feel[sel]) advance("gb"); renderAll(); return}
@@ -682,7 +707,8 @@ function renderSetup(){
     h += `${dotsHTML(0)}<img class="slogo" src="apple-touch-icon.png" alt="CCRI"><h1 class="sh">Welcome to CCRI,<br><span>Bryson</span></h1>
       <p class="sp">This is your 6-week throwing program to get your arm back in baseball shape after football. You'll start easy and build every week. By the end of January you'll be throwing like an outfielder again.</p>
       <p class="sp" style="color:var(--muted);font-size:14px">Takes about a minute to set up. Your plan is built around the gear you have and the days that work for you.</p>
-      <button class="go" type="button" data-next="eq">Let's set it up</button>`;
+      ${STANDALONE?"":hsHTML(false).replace("Opens like an app, one tap every day.","<b>Do this first</b>, then open it from your home screen and set it up there. On iPhone, the home screen version saves separately.")}
+      <button class="go" type="button" data-next="eq">${STANDALONE?"Let's set it up":"Already saved? Set it up"}</button>`;
   } else if(sstep==="eq"){
     h += `${dotsHTML(1)}<h1 class="sh">What do you<br><span>have?</span></h1><p class="sp">Check everything you can use. Your drills will match it.</p>
       <div class="opts">${EQ.map(([k,ic,l,s])=>`<button class="opt" type="button" data-eq="${k}" aria-pressed="${!!draft.eq[k]}"><span class="ic">${ic}</span><span><div class="ol">${l}</div><div class="os">${s}</div></span></button>`).join("")}</div>

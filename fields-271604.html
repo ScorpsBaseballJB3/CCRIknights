@@ -134,6 +134,8 @@ details.how2[open] summary::after{content:"–"}
 .tools button{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;font:700 14px var(--body);color:var(--silver);cursor:pointer}
 .foot{text-align:center;color:var(--muted);font-size:13px}
 .todayBtn{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:11px 22px;font:800 18px var(--display);text-transform:uppercase;letter-spacing:.05em;box-shadow:0 6px 20px rgba(0,0,0,.55);cursor:pointer;z-index:5}
+.nf{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;color:var(--silver);font:700 15px var(--body);cursor:pointer;text-align:center}
+.nf.on{border-style:solid;border-color:var(--gold);color:var(--gold)}
 [hidden]{display:none!important}
 
 /* ---------- setup ---------- */
@@ -254,6 +256,7 @@ const todayIso = iso(new Date());
 const FIRST = "2026-12-18", LEN = 42;
 
 let cfg = store.get("cfg", null);   // {start, eq:{}, throwDays:[], hardDays:[], fourth:null|-1|dow}
+let nofield = store.get("nofield",{}), DAYCTX = null;
 let checks = store.get("checks",{}), feel = store.get("feel",{}), after = store.get("after",{});
 
 const START = () => cfg.start;
@@ -340,7 +343,7 @@ const fit = list => list.map(a => a[3] && !has(a[3]) ? a[4] : a).filter(Boolean)
 
 // ================= throwing =================
 function T(){
-  const P=has("partner"), F=has("field"), BK=has("bucket"), tgt = has("net")?"net":has("wall")?"wall":null;
+  const P=has("partner"), F=has("field") && !nofield[DAYCTX], BK=has("bucket"), tgt = has("net")?"net":has("wall")?"wall":null;
   const crow = (ft,n,p) => P ? ["Crow-hop throws to partner at "+ft+" ft","×"+n+" at "+p,""]
     : (F&&BK) ? ["Crow-hop throws to a target at "+ft+" ft","×"+n+" at "+p,"Fence or backstop. Collect after."]
     : tgt ? ["Crow-hop throws into the "+tgt,"×"+n+" at "+p,"From 45–60 ft"] : null;
@@ -460,6 +463,7 @@ function howFor(name){const h=HOWTO.find(x=>x[0].test(name));return h?h.slice(1)
 // ================= blocks =================
 function blocksFor(d){
   const ty = typeOf(d); if(!ty) return [];
+  DAYCTX = d;
   const wi = weekOf(d), sun = parse(d).getDay()===0;
   const vid = sun ? [{id:"vid",title:"Video Sunday",meta:"",items:[["Slow-mo video to Coach Brooks","3–5 throws","From the side, full body in frame"]],text:true}] : [];
   if(ty==="R") return [{id:"arm",title:"Arm care",meta:"~20 min",items:fit(ARM_FULL),arm:true},...vid];
@@ -575,6 +579,7 @@ function renderDay(){
   const gauge = (key,cur,attr,title) => { n++;
     const inner = `<div class="armchk">${[1,2,3,4,5].map(v=>`<button type="button" data-${attr}="${v}" aria-pressed="${cur===v}" style="--c:${v<=2?"#ff6b5a":"var(--t-easy)"}">${v}</button>`).join("")}</div>`;
     return stepHTML(key,n,title,cur?`<b>${cur}</b> / 5`:"1 bad · 5 great",inner,!!cur); };
+  if(ty==="H" && has("field")) h += `<button class="nf${nofield[sel]?" on":""}" type="button" data-nofield="1">${nofield[sel]?"🏟️ No field today · tap to undo":"🚫 Can't get on the field today?"}</button>${nofield[sel]?`<div class="note">No field today, so your throws are switched to the version you can do without it. Same work, same intent.</div>`:""}`;
   if(THROW(ty)) h += gauge("gb",feel[sel]||0,"feel","Arm check");
   const blocks = blocksFor(sel);
   for(const b of blocks){
@@ -602,6 +607,7 @@ document.getElementById("main").addEventListener("click",e=>{
   const d = e.target.closest(".d"); if(d){sel=d.dataset.d; render(); return}
   const r = e.target.closest(".rest"); if(r){startRest(r); return}
   const hb = e.target.closest("[data-how]"); if(hb){e.preventDefault(); const k=hb.dataset.how; openHow.has(k)?openHow.delete(k):openHow.add(k); renderDay(); return}
+  const nf = e.target.closest("[data-nofield]"); if(nf){nofield[sel]=!nofield[sel]; store.set("nofield",nofield); if(checks[sel]){delete checks[sel].throw; store.set("checks",checks)} renderAll(); return}
   const fo = e.target.closest("[data-fourth]"); if(fo){cfg.fourth=+fo.dataset.fourth; store.set("cfg",cfg); renderAll(); return}
   const f = e.target.closest("[data-feel]"); if(f){const v=+f.dataset.feel; feel[sel]=feel[sel]===v?0:v; store.set("feel",feel); if(feel[sel]) advance("gb"); renderAll(); return}
   const a = e.target.closest("[data-after]"); if(a){const v=+a.dataset.after; after[sel]=after[sel]===v?0:v; store.set("after",after); if(after[sel]) openSteps.delete("ga"); renderAll(); return}

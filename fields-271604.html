@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08110c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bryson Throwing">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta property="og:title" content="Bryson Fields · CCRI Throwing Program">
+<meta property="og:image" content="https://scorpsbaseballjb3.github.io/CCRIknights/icon-512.png">
+<title>Bryson Fields · CCRI Throwing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ink:#08110c;--panel:#0f1b14;--panel2:#15261c;--line:#24392c;--fg:#eef3ee;--muted:#93a69a;--silver:#c9d6cd;
+  --green:#0B5D3B;--green-hi:#1E8F62;--gold:#E9B93A;--gold-hi:#f4cf62;
+  --t-hard:#E9B93A;--t-easy:#4CC38E;--t-arm:#9fb3c8;--t-light:#6f7f8f;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45;
+  padding:18px max(16px,env(safe-area-inset-right,0px)) calc(90px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+button{font:inherit;color:inherit;touch-action:manipulation}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;align-items:center;gap:14px;position:relative;padding:16px 14px;border-radius:18px;overflow:hidden;
+  background:radial-gradient(120% 140% at 0% 0%,rgba(30,143,98,.45),rgba(11,93,59,.15) 45%,transparent 70%),linear-gradient(135deg,#0d2a1c,#050c08 70%);
+  border:1px solid rgba(233,185,58,.4);box-shadow:0 0 30px rgba(233,185,58,.10) inset}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,236,170,.10) 50%,transparent 65%);background-size:250% 100%;animation:shine 6s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){header::after{animation:none}}
+header img{width:78px;height:78px;border-radius:16px;flex:none;position:relative;z-index:1;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+header>div{position:relative;z-index:1;min-width:0}
+.brand{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.pname{color:#fff;font-family:var(--display);font-weight:800;font-size:44px;line-height:.92;text-transform:uppercase}
+.pname span{color:var(--gold)}
+.sub{color:var(--muted);font-size:14px;margin-top:4px}
+
+.prog{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.prog .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.prog .big{font:800 28px/1 var(--display);color:#fff}
+.prog .big small{font-size:16px;color:var(--muted);font-weight:700}
+.prog .r{font-size:13px;color:var(--muted);text-align:right}
+.prog .r b{color:var(--gold)}
+.bar{position:relative;height:16px;border-radius:999px;background:var(--ink);border:1px solid var(--line);margin:14px 12px 4px 0}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--green-hi) 60%,var(--gold));transition:width .5s}
+.bar .knob{position:absolute;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);border-radius:9px;border:2px solid var(--gold);box-shadow:0 2px 10px rgba(0,0,0,.6);transition:left .5s;background:#fff}
+
+.weeks{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.wk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 2px;text-align:center;cursor:pointer}
+.wk .a{font-family:var(--display);font-weight:800;font-size:20px;line-height:1}
+.wk .b{font-size:10px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.04em}
+.wk[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.wk[aria-pressed=true] .b{color:var(--ink)}
+.phase{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:12px 14px}
+.phase .t{color:var(--gold);font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;line-height:1.05}
+.phase p{margin:4px 0 0;color:var(--silver);font-size:15px}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.d{flex:1 0 44px;background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;position:relative}
+.d .dw{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+.d .dn{font-family:var(--display);font-weight:800;font-size:24px;line-height:1}
+.d .dt{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--c);font-weight:700;margin-top:2px}
+.d[aria-pressed=true]{background:var(--panel2);outline:2px solid var(--c);outline-offset:-1px}
+.d.today::after{content:"TODAY";position:absolute;left:50%;transform:translateX(-50%);bottom:-9px;background:var(--gold);color:var(--ink);font-size:9px;font-weight:700;letter-spacing:.08em;padding:1px 5px;border-radius:4px}
+.d.done .dn::after{content:" ✓";color:var(--t-easy);font-size:16px}
+.d.off{opacity:.35}
+
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--c);color:var(--ink);padding:3px 9px;border-radius:6px}
+.note{background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;color:var(--silver);font-size:15px}
+.warn{background:#3a1616;border:1px solid #8a2f2f;border-radius:12px;padding:10px 14px;color:#ffd9d4;font-size:15px}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dhead .t{font:800 32px/0.95 var(--display);text-transform:uppercase}
+.dhead .dt2{color:var(--muted);font-size:14px;margin-top:2px}
+.ipill{text-align:center;border:2px solid var(--pc);border-radius:14px;padding:6px 12px;flex:none}
+.ipill .v{font:800 32px/0.9 var(--display);color:var(--pc)}
+.ipill .k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--silver);margin-top:2px}
+.stack{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+
+details.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden}
+details.step>summary{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;list-style:none}
+details.step>summary::-webkit-details-marker{display:none}
+details.step .num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 18px var(--display);background:var(--panel2);border:1px solid var(--line);color:var(--gold)}
+details.step.done .num{background:var(--t-easy);border-color:var(--t-easy);color:var(--ink)}
+details.step .st{color:var(--fg);font:800 20px var(--display);text-transform:uppercase;flex:1}
+details.step .sm{font-size:13px;color:var(--muted);white-space:nowrap}
+details.step .sm b{color:var(--gold)}
+details.step .chev{color:var(--gold);font:800 22px var(--display);width:14px;text-align:center;transition:transform .15s}
+details.step[open] .chev{transform:rotate(90deg)}
+details.step>.body{border-top:1px solid var(--line)}
+.item{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer;user-select:none}
+.item:first-child{border-top:0}
+.box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;margin-top:1px;font-weight:800;color:var(--ink)}
+.item.on .box{background:var(--t-easy);border-color:var(--t-easy)}
+.item.on .what{text-decoration:line-through;color:var(--muted)}
+.what{font-weight:600}
+.dose{font-family:var(--display);font-weight:700;font-size:19px;color:var(--gold);white-space:nowrap;margin-left:auto;padding-left:8px}
+.how{font-size:14px;color:var(--muted);margin-top:2px}
+.pct{display:inline-block;font:800 14px var(--display);padding:1px 7px;border-radius:6px;margin-left:8px;vertical-align:2px;color:var(--ink);background:var(--pc)}
+.htb{margin-left:8px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:1px 9px;font:700 12px var(--body);cursor:pointer;vertical-align:2px}
+.htb[aria-expanded=true]{border-color:var(--gold);color:var(--gold)}
+.htx{margin-top:8px;background:var(--ink);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:8px 10px;font-size:14px;color:var(--silver);line-height:1.4}
+.htx b{color:var(--gold)}
+.rest{margin-top:8px;background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:5px 12px;font:700 14px var(--body);cursor:pointer}
+.rest.run{background:var(--gold);color:var(--ink)}
+.rest.go{background:var(--t-easy);border-color:var(--t-easy);color:var(--ink)}
+.armchk{display:flex;gap:8px;padding:12px 14px}
+.armchk button{flex:1;background:var(--ink);border:1px solid var(--line);border-radius:10px;font:800 22px var(--display);padding:10px 0;cursor:pointer}
+.armchk button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--ink)}
+.txt{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);border:1px solid var(--green-hi);color:#fff;text-decoration:none;border-radius:12px;padding:11px;font:800 19px var(--display);text-transform:uppercase;letter-spacing:.03em}
+.txt.sm{display:inline-flex;padding:6px 12px;font-size:15px;margin:0 14px 12px}
+.card4{background:linear-gradient(135deg,#1b3324,#0f1b14);border:2px solid var(--gold);border-radius:14px;padding:12px 14px}
+.card4 .t{font:800 22px var(--display);text-transform:uppercase;color:var(--gold)}
+.card4 p{margin:4px 0 10px;color:var(--silver);font-size:15px}
+
+details.how2{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+details.how2 summary{cursor:pointer;padding:12px 0;font-family:var(--display);font-weight:800;font-size:20px;text-transform:uppercase;list-style:none}
+details.how2 summary::-webkit-details-marker{display:none}
+details.how2 summary::after{content:"+";float:right;color:var(--gold)}
+details.how2[open] summary::after{content:"–"}
+.how2 h3{font:800 18px var(--display);text-transform:uppercase;margin:10px 0 4px;color:var(--gold)}
+.how2 ul{margin:0 0 14px;padding-left:18px;color:var(--silver)}
+.how2 li{margin:4px 0}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.tools{display:flex;gap:8px}
+.tools button{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;font:700 14px var(--body);color:var(--silver);cursor:pointer}
+.foot{text-align:center;color:var(--muted);font-size:13px}
+.todayBtn{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:11px 22px;font:800 18px var(--display);text-transform:uppercase;letter-spacing:.05em;box-shadow:0 6px 20px rgba(0,0,0,.55);cursor:pointer;z-index:5}
+[hidden]{display:none!important}
+
+/* ---------- setup ---------- */
+#setup{position:fixed;inset:0;z-index:20;background:radial-gradient(120% 70% at 50% 0%,#12402a,#08110c 65%);overflow-y:auto;
+  padding:calc(24px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px))}
+.sw{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px;min-height:100%}
+.slogo{width:112px;height:112px;border-radius:24px;margin:8px auto 0;display:block;box-shadow:0 8px 30px rgba(0,0,0,.6),0 0 0 2px var(--gold)}
+.sh{font:800 40px/0.95 var(--display);text-transform:uppercase;text-align:center;margin:6px 0 0}
+.sh span{color:var(--gold)}
+.sp{color:var(--silver);font-size:16px;text-align:center;margin:0}
+.dots{display:flex;justify-content:center;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--gold);width:22px;border-radius:5px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px;text-align:left;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:62px}
+.opt .ic{font-size:24px;flex:none}
+.opt .ol{font-weight:700;font-size:15px;line-height:1.2}
+.opt .os{font-size:12px;color:var(--muted)}
+.opt[aria-pressed=true]{border-color:var(--gold);background:#1e2e1c}
+.opt[aria-pressed=true]::after{content:"✓";margin-left:auto;color:var(--gold);font-weight:800}
+.dpick{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dp{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:12px 0;text-align:center;cursor:pointer;font:800 16px var(--display);text-transform:uppercase;padding-left:0;padding-right:0}
+.dp[aria-pressed=true]{background:var(--green-hi);border-color:var(--green-hi);color:#fff}
+.dp.hard[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.dp:disabled{opacity:.25;cursor:default}
+.serr{color:#ffb4a8;text-align:center;font-size:15px;min-height:22px}
+.go{background:var(--gold);color:var(--ink);border:0;border-radius:14px;padding:15px;font:800 22px var(--display);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;margin-top:auto}
+.go:disabled{opacity:.35;cursor:default}
+.back{background:transparent;border:0;color:var(--muted);font-weight:600;cursor:pointer;padding:6px}
+.build{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:70vh;text-align:center}
+.build img{width:130px;height:130px;border-radius:28px;animation:pulse 1s ease-in-out infinite;box-shadow:0 0 0 2px var(--gold),0 0 40px rgba(233,185,58,.35)}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 0 2px var(--gold),0 0 60px rgba(233,185,58,.55)}}
+.build .bt{font:800 30px var(--display);text-transform:uppercase}
+.build ul{list-style:none;padding:0;margin:0;color:var(--silver);font-size:15px;min-height:96px}
+.build li{opacity:0;transform:translateY(6px);transition:.3s;margin:4px 0}
+.build li.in{opacity:1;transform:none}
+.build li::before{content:"✓ ";color:var(--t-easy);font-weight:800}
+.sumc{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sumc .r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line)}
+.sumc .r:first-child{border-top:0}
+.sumc .k{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.sumc .v{font-weight:700;text-align:right}
+.sumc .v.g{color:var(--gold)}
+.sumc .ed{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--muted);font:700 12px var(--body);padding:3px 10px;cursor:pointer;margin-left:8px}
+</style>
+</head>
+<body>
+<div class="wrap" id="main" hidden>
+  <header>
+    <img src="apple-touch-icon.png" alt="CCRI">
+    <div>
+      <div class="brand">CCRI Baseball · Throwing</div>
+      <div class="pname">Bryson <span>Fields</span></div>
+      <div class="sub" id="hsub"></div>
+    </div>
+  </header>
+
+  <div class="prog" id="prog"></div>
+
+  <div class="weeks" id="weeks"></div>
+  <div class="phase" id="phase"></div>
+  <div class="days" id="days"></div>
+  <div id="day"></div>
+
+  <a class="txt" id="txtMain" href="#">💬 Text Coach Brooks</a>
+
+  <details class="how2">
+    <summary>How this works</summary>
+    <h3>Rules</h3>
+    <ul>
+      <li><b>Arm care every single day.</b> It's the most important part of this program.</li>
+      <li>Hard days are the days you picked. Never stack two hard days back to back. If you move a day, move the whole day.</li>
+      <li><b>Arm check before you throw.</b> A 1 or 2 turns the day into the light version. Text Coach Brooks.</li>
+      <li><b>Arm check after you throw.</b> A 1 or 2 means text Coach Brooks, and your next throw day starts as the light version.</li>
+      <li><b>Earn the next step.</b> Only move up if you had no pain and normal soreness the next morning. If not, repeat last week's version of the day.</li>
+      <li>Sore is fine. Sharp or pinching pain is not. Stop, do arm care only, and text Coach Brooks.</li>
+      <li>Long toss: arc on the way out. Stop going farther when the throws stop carrying, not at a set number.</li>
+      <li>Missed a day? Don't double up. Pick up where you are.</li>
+      <li><b>Video Sunday:</b> every Sunday, text Coach Brooks a slow-mo clip of a few throws from the side.</li>
+      <li>Tap <b>How</b> on any drill for a quick how-to.</li>
+    </ul>
+    <h3>Intent</h3>
+    <ul><li>The % next to the date is today's intent. A drill with a different % has its own tag.</li><li>50–60% easy · 65–75% firm · 80–90% hard.</li></ul>
+    <h3>Day colors</h3>
+    <div class="legend">
+      <span style="--c:var(--t-hard)">Hard day (field)</span>
+      <span style="--c:var(--t-easy)">Easy catch</span>
+      <span style="--c:var(--t-arm)">Arm care</span>
+      <span style="--c:var(--t-light)">Light arm care</span>
+    </div>
+  </details>
+
+  <div class="tools">
+    <button id="mySetup" type="button">⚙️ My setup</button>
+    <button id="chDays" type="button">📅 Change my days</button>
+    <button id="chEq" type="button">🧰 Equipment</button>
+  </div>
+  <div class="foot">Coach Brooks · CCRI Baseball · Tap a drill to check it off. Saves on this phone.</div>
+</div>
+
+<button class="todayBtn" id="todayBtn" type="button" hidden>Today</button>
+<div id="setup" hidden></div>
+
+<script>
+// ================= storage =================
+const store = {
+  get(k,d){try{const v=localStorage.getItem("bf1_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("bf1_"+k,JSON.stringify(v))}catch(e){}}
+};
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse = s => {const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const addDays = (s,n) => {const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const DOWL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt = s => {const d=parse(s);return MON[d.getMonth()]+" "+d.getDate()};
+const todayIso = iso(new Date());
+const FIRST = "2026-12-18", LEN = 42;
+
+let cfg = store.get("cfg", null);   // {start, eq:{}, throwDays:[], hardDays:[], fourth:null|-1|dow}
+let checks = store.get("checks",{}), feel = store.get("feel",{}), after = store.get("after",{});
+
+const START = () => cfg.start;
+const END = () => addDays(cfg.start, LEN-1);
+const weekOf = d => Math.floor((parse(d)-parse(cfg.start))/(7*86400000));
+const inProg = d => d>=cfg.start && d<=END();
+
+// ================= equipment =================
+const EQ = [
+  ["partner","🧤","Throwing partner","Someone to play catch with"],
+  ["field","🏟️","Field","A baseball field or big open field"],
+  ["net","🥅","Net","Throwing net"],
+  ["wall","🧱","Wall","Plyo wall or a solid wall"],
+  ["plyo","🟠","Plyo balls","Soft weighted balls"],
+  ["bands","🎗️","Bands","Resistance bands"],
+  ["db","🏋️","Light dumbbells","2–5 lb"],
+  ["bucket","🪣","Bucket of balls","10+ baseballs"]
+];
+const has = k => !!(cfg && cfg.eq && cfg.eq[k]);
+
+// ================= day types =================
+// H hard (field day), E easy catch, R arm care, L light arm care
+const C = {H:"var(--t-hard)",E:"var(--t-easy)",R:"var(--t-arm)",L:"var(--t-light)"};
+const NAMES = {H:"Hard day",E:"Easy catch",R:"Arm care",L:"Light arm care"};
+const SHORT = {H:"Hard",E:"Easy",R:"Arm",L:"Light"};
+const THROW = t => t==="H"||t==="E";
+function typeOf(d){
+  if(!cfg||!inProg(d)) return null;
+  const dow = parse(d).getDay(), wi = weekOf(d);
+  if(cfg.hardDays.includes(dow)) return "H";
+  if(cfg.throwDays.includes(dow)) return "E";
+  if(wi>=3 && cfg.fourth!=null && cfg.fourth>=0 && cfg.fourth===dow) return "E";
+  const y = addDays(d,-1);
+  if(inProg(y) && cfg.hardDays.includes(parse(y).getDay())) return "L";
+  return "R";
+}
+function prevThrow(d){let x=addDays(d,-1);while(x>=cfg.start){if(THROW(typeOf(x)))return x;x=addDays(x,-1)}return null}
+function lightWhy(d){
+  if(feel[d] && feel[d]<=2) return "before";
+  const p = prevThrow(d); if(p && after[p] && after[p]<=2 && !(feel[d]>=4)) return "after";
+  return null;
+}
+
+// ================= arm care =================
+// [name, dose, note, needs, substitute]
+const SL0 = ["Side-lying ER (no weight)","2×15","3 seconds down"];
+const ARM_FULL = [
+  ["Band ER at 0°","2×15","Elbow at your side, rotate out","bands",SL0],
+  ["Band IR at 0°","2×15","","bands",["Push-up plus","2×10",""]],
+  ["Band ER at 90°","2×12","Elbow at shoulder height, slow","bands",["Prone ER at 90°","2×12","No weight"]],
+  ["90/90 holds","3×20 sec","Band, arm in throwing position, hold still","bands",["Prone 90/90 holds","3×20 sec","No weight"]],
+  ["Prone Y's, T's, W's","2×10 each","No weight or 2 lb, thumbs up"],
+  ["Side-lying ER","2×12","3–5 lb dumbbell, 3 seconds down","db",["Side-lying ER with a water bottle","2×12","3 seconds down"]],
+  ["Band rows","2×15","Squeeze shoulder blades back","bands",["Prone rows","2×15","No weight"]],
+  ["Scap push-ups","2×12",""],
+  ["Forearm: wrist curls, reverse curls, hammer rotations","2×12 each","Light dumbbell or hammer","db",["Forearm with a water jug","2×12 each","Wrist curls + reverse curls"]],
+  ["T-spine open books","2×8 / side",""],
+  ["World's greatest stretch","2×5 / side","Hips and T-spine"],
+  ["Dead bugs","2×10","Slow, low back flat"]
+];
+const ARM_PRE = [
+  ["Dynamic warm-up","5 min","Jog, high knees, carioca, arm circles"],
+  ["Band ER + IR at 0°","×12 each","Light","bands",["Arm circles","×15 each way","Small to big"]],
+  ["Band ER at 90°","×10","","bands",["Prone ER at 90°","×10","No weight"]],
+  ["Band pull-aparts","×15","","bands",["Prone T's","×10",""]],
+  ["Scap push-ups","×10",""],
+  ["T-spine open books","×6 / side",""]
+];
+const ARM_POST = [
+  ["Band ER + IR at 0°","×15 each","Very light, flush it out","bands",["Side-lying ER (no weight)","×15","Easy"]],
+  ["Band pull-aparts","×15","","bands",["Prone T's","×10",""]],
+  ["Doorway chest stretch","2×30 sec",""],
+  ["T-spine open books","×6 / side",""]
+];
+const ARM_LIGHT = [
+  ["Band ER + IR at 0°","×15 each","Light","bands",SL0],
+  ["Band pull-aparts","×15","","bands",["Prone T's","×10",""]],
+  ["Wall slides","×10",""],
+  ["T-spine open books","×8 / side",""],
+  ["World's greatest stretch","×5 / side",""],
+  ["Easy walk","10–15 min","Optional"]
+];
+const fit = list => list.map(a => a[3] && !has(a[3]) ? a[4] : a).filter(Boolean).map(a=>[a[0],a[1],a[2]]);
+
+// ================= throwing =================
+function T(){
+  const P=has("partner"), F=has("field"), BK=has("bucket"), tgt = has("net")?"net":has("wall")?"wall":null;
+  const crow = (ft,n,p) => P ? ["Crow-hop throws to partner at "+ft+" ft","×"+n+" at "+p,""]
+    : (F&&BK) ? ["Crow-hop throws to a target at "+ft+" ft","×"+n+" at "+p,"Fence or backstop. Collect after."]
+    : tgt ? ["Crow-hop throws into the "+tgt,"×"+n+" at "+p,"From 45–60 ft"] : null;
+  return {
+    P,F,BK,tgt,
+    catch:(ft,n,note) => P ? ["Catch play building to "+ft+" ft", n+" throws", note||"Start at 30 ft. Back up only when it feels easy."]
+      : tgt ? ["Easy throws into the "+tgt, n+" throws", "Start at 20–30 ft, back up to 45–60 ft"]
+      : (F&&BK) ? ["Easy throws to the fence", n+" throws", "Start close, back up to "+Math.min(ft,90)+" ft. Collect, repeat."] : null,
+    long:(lbl,n) => P ? ["Long toss out to "+lbl, n+" throws", "Arc on the way out."+(F?"":" Any big open space works.")]
+      : (F&&BK) ? ["Solo long toss out to "+lbl, n+" throws", "Throw toward the fence, collect, repeat"]
+      : tgt ? ["Extra throws into the "+tgt, n+" throws", "From 60 ft. Smooth and loose."] : null,
+    line:(n,p) => P ? ["Come back in on a line","×"+n+" at "+p,"Walk back in toward your partner"] : null,
+    crow,
+    fly:(base,n,p) => (P&&F) ? ["Fly ball → throw to "+base,"×"+n+" at "+p,"Partner throws or hits you fly balls"]
+      : (F&&BK) ? ["Self-toss fly → throw to "+base,"×"+n+" at "+p,"Toss it high, catch, crow hop, throw"]
+      : crow(90,n,p),
+    gb:(base,n,p) => (P&&F) ? ["Ground ball → throw to "+base,"×"+n+" at "+p,"Partner rolls or hits it at you"]
+      : (F&&BK) ? ["Rolled ball → throw to "+base,"×"+n+" at "+p,"Roll it out, charge it, crow hop, throw"]
+      : crow(90,n,p),
+    foot:() => ["Drop steps + routes","×6 each way","No throw. Footwork only."]
+  };
+}
+const WEEKS = [
+  {name:"Re-entry", sum:"Easy catch only. Nothing past 60%. You're teaching your arm to throw a baseball again. Hard days just go a little farther."},
+  {name:"Build", sum:"Long toss starts on your hard days, out to 150 ft. Crow hops and outfield footwork come in."},
+  {name:"Build up", sum:"Long toss out to 180 ft and more crow-hop throws at 70%."},
+  {name:"Stretch it", sum:"Long toss to 210 ft and real outfield throws: fly balls and ground balls to the cutoff and 2B at 75–80%. Add a 4th throw day if you've earned it."},
+  {name:"Game throws", sum:"Long toss as far as the arm wants. Throws to 2B, 3B and home at 80–85%."},
+  {name:"Full go", sum:"Game-speed outfield throws at 85–90%. Full rest between hard throws. Finish this and you're ready for CCRI."}
+];
+const DAYPCT = {H:["55%","65%","70%","75–80%","80–85%","85–90%"],E:["50%","55%","60%","60%","60%","60%"]};
+function throwItems(wi,ty){
+  const t=T(); let a;
+  if(ty==="E"){
+    a = [[75,20],[90,25],[105,25],[120,25],[120,25],[120,25]][wi];
+    a = [t.catch(a[0],a[1],"Easy. Smooth arm, hit his chest.")];
+    if(wi>=3) a.push(t.crow(90,5,"60%"));
+  } else {
+    a = [
+      [t.catch(90,30,"Start at 30 ft. Back up only when it feels easy. 55% max.")],
+      [t.catch(90,20,"Just get loose"), t.long("120–150 ft",30), t.crow(90,6,"65%"), t.foot()],
+      [t.catch(90,20,"Just get loose"), t.long("150–180 ft",30), t.crow(120,8,"70%"), t.foot()],
+      [t.catch(120,20,"Just get loose"), t.long("180–210 ft",30), t.fly("the cutoff",8,"75%"), t.gb("2B",5,"75–80%")],
+      [t.catch(120,20,"Just get loose"), t.long("max distance",30), t.line(6,"80%"), t.fly("2B",6,"80–85%"), t.fly("3B",4,"80%"), t.gb("home on one hop",4,"80%")],
+      [t.catch(120,20,"Just get loose"), t.long("max distance",30), t.line(6,"85%"), t.fly("2B",5,"85–90%"), t.fly("3B",5,"85–90%"), t.gb("home on one hop",5,"85%")]
+    ][wi];
+  }
+  // merge repeats (no field/partner swaps can land on the same drill)
+  const out=[];
+  for(const it of a.filter(Boolean)){
+    const m=out.find(x=>x[0]===it[0]);
+    const n1=m&&String(m[1]).match(/^×(\d+)/), n2=String(it[1]).match(/^×(\d+)/);
+    if(m&&n1&&n2){ m[1]=m[1].replace(/^×\d+/,"×"+Math.min(12,+n1[1]+ +n2[1])); }
+    else if(!m) out.push([...it]);
+  }
+  return out;
+}
+function warmItems(wi,ty){
+  const t=T(); if(!t.tgt) return null;
+  let a = has("plyo") ? [
+    ["Reverse throws (plyo)","×5","Into the "+t.tgt],
+    ["Pivot picks (plyo)","×5",""],
+    ["Rocker throws (plyo)","×5",""],
+    ["Crow-hop plyo throws","×5",""]
+  ] : [
+    ["Rocker throws (baseball)","×8","Into the "+t.tgt+" from 20 ft"],
+    ["Half-kneel throws (baseball)","×6","Into the "+t.tgt+" from 20 ft"]
+  ];
+  if(has("plyo") && (wi===0 || ty==="E")) a = a.slice(0,3);
+  return a;
+}
+
+// ================= how-tos =================
+const HOWTO=[
+ [/^Dynamic warm-up/,"Light jog, then high knees, butt kicks, carioca and arm circles. Just get warm and loose.","Break a light sweat before you throw."],
+ [/^Band ER \+ IR at 0°/,"Elbow at your side. ER: rotate the band out. IR: face the other way and rotate in.","Elbow stays pinned. Slow both ways."],
+ [/^Arm circles/,"Arms straight out to the sides. Small circles, then bigger. Both directions.","Smooth, not fast."],
+ [/^Band ER at 0°/,"Band at elbow height, elbow at your side bent 90°. Rotate your hand out away from your belly, then back slow.","Elbow glued to your side. Don't lean back."],
+ [/^Side-lying ER/,"Lie on your non-throwing side, throwing elbow on your side bent 90°. Rotate your hand up toward the ceiling, then 3 seconds down.","Elbow stays tight to your side. Small, smooth motion."],
+ [/^Band IR at 0°/,"Band at elbow height, elbow at your side bent 90°. Rotate your hand in across your belly, then back slow.","Shoulder stays down. No shrug."],
+ [/^Push-up plus/,"Do a push-up, then at the top push the floor away an extra inch so your upper back rounds.","The 'plus' at the top is the point."],
+ [/^Band ER at 90°/,"Elbow up at shoulder height, bent 90°, like your throwing position. Rotate your hand up and back, then down slow.","Elbow stays level. Don't arch your back."],
+ [/^Prone ER at 90°/,"Lie face down on a bed or bench, throwing arm hanging off with elbow at shoulder height, bent 90°. Rotate your hand up toward your ear, then down slow.","Elbow stays put. Only the forearm moves."],
+ [/^90\/90 holds/,"Arm in the 90/90 throwing position with the band pulling forward. Hold still for the time.","Shoulder blade back and down. No shaking or shrugging."],
+ [/^Prone 90\/90 holds/,"Face down, arm in the 90/90 throwing position. Lift your hand and elbow off the floor and hold.","Shoulder blade back and down. Breathe."],
+ [/^Prone Y's/,"Lie face down. Raise straight arms into a Y, then a T, then a W (elbows bent). Thumbs up.","Squeeze shoulder blades first, then lift. Light is fine."],
+ [/^Prone T's/,"Lie face down, arms straight out to the sides, thumbs up. Lift and hold 1 second.","Squeeze shoulder blades together."],
+ [/^Prone rows/,"Lie face down on a bench or bed, arms hanging. Pull your elbows up and back, squeeze, lower slow.","Squeeze for 1 second at the top."],
+ [/^Band rows/,"Band anchored at chest height. Pull elbows back, squeezing shoulder blades, then slow back.","Chest up, shoulders down. Squeeze for 1 second."],
+ [/^Scap push-ups/,"Push-up position, arms straight. Let your chest sink between your shoulder blades, then push the floor away to round your upper back.","Arms never bend. Only the shoulder blades move."],
+ [/^Forearm/,"Seated, forearm on your thigh. Wrist curls palm up, reverse curls palm down, then rotate side to side.","Slow and full range. Forearm strength protects the elbow."],
+ [/^T-spine open books/,"Lie on your side, knees bent at 90°, arms straight in front. Rotate your top arm open across to the other side and follow it with your eyes.","Knees stay together. Breathe out as you open."],
+ [/^World's greatest stretch/,"Big lunge forward, opposite hand down, elbow to the inside of your front foot, then rotate and reach that arm to the sky.","Slow. Feel the hip and upper back open."],
+ [/^Dead bugs/,"On your back, arms up, knees up at 90°. Lower the opposite arm and leg toward the floor, then switch.","Low back stays pressed to the floor."],
+ [/^Band pull-aparts/,"Arms straight at chest height. Pull the band apart to your chest, then slow back.","Squeeze shoulder blades. Don't shrug."],
+ [/^Doorway chest stretch/,"Forearms on the door frame at shoulder height. Step through until you feel a stretch across your chest.","Easy stretch, not a crank. Breathe."],
+ [/^Wall slides/,"Back and forearms on the wall. Slide your arms up overhead, then back down.","Low back stays on the wall. Slow."],
+ [/^Easy walk/,"Just walk. Gets blood moving and helps recovery.","Easy pace."],
+ [/^Reverse throws/,"Face away from the wall, ball in both hands. Rotate and throw it back over your throwing shoulder.","Let the arm slow down all the way through. Smooth, not violent."],
+ [/^Pivot picks/,"Throwing arm out in front, ball in hand. Pivot your back foot, lift the ball up into your arm path and throw.","Clean arm path. Ball goes straight up and back, not around."],
+ [/^Rocker throws/,"Feet set wider than shoulders, glove side toward the target. Rock back, rock forward, throw.","Rhythm first. Let the arm work on its own."],
+ [/^Half-kneel throws/,"Throwing-side knee down, chest facing the target. Throw with just your trunk and arm.","Rotate through your chest. Finish over your front knee."],
+ [/^Crow-hop plyo/,"Step, crow hop and throw the plyo into the wall like an outfield throw.","Hop toward the target, not up."],
+ [/^Catch play/,"Easy catch with a partner. Start close and back up as your arm loosens.","Hit his chest every throw. Quick, clean release."],
+ [/^Easy throws/,"Easy throws, starting close and backing up as you loosen.","Smooth arm. Hit a spot."],
+ [/^Extra throws/,"No partner or field today, so these stand in for long toss. Smooth throws from 60 ft.","Stay loose. Don't force it."],
+ [/^Long toss|^Solo long toss/,"Back up gradually with arc on your throws. Go as far as the arm wants.","Stop going back when throws stop carrying. Don't force distance.","Stop if: the arm feels tight or heavy."],
+ [/^Come back in/,"Walk back in toward your partner, throwing on a line.","Stay at the % shown. Clean and on a line."],
+ [/^Crow-hop throws/,"Ball in glove, step with your glove-side foot, hop through with your throwing-side foot, then throw.","Hop toward the target, not up. Get your chest over your front leg."],
+ [/^Drop steps/,"Ready stance. Drop step back on a 45 to each side and run 10–15 yards like a ball is over your head. Then in on a line.","First step goes back, not up. Eyes on the imaginary ball."],
+ [/^Fly ball|^Self-toss fly/,"Catch the fly ball moving forward, crow hop and throw through to the base.","Catch it on your throwing side. Throw on a line, through the cutoff.","Stop if: the arm feels off. Full rest between throws."],
+ [/^Ground ball|^Rolled ball/,"Charge the ball, field it on your glove side, crow hop and throw.","Under control. Field it, then throw."],
+ [/^Slow-mo video/,"Set your phone up from the side, full body in frame. Film 3–5 throws in slow-mo and text it to Coach Brooks.","If you're not throwing today, film a few easy throws or send it from your next throw day."]
+];
+function howFor(name){const h=HOWTO.find(x=>x[0].test(name));return h?h.slice(1):null}
+
+// ================= blocks =================
+function blocksFor(d){
+  const ty = typeOf(d); if(!ty) return [];
+  const wi = weekOf(d), sun = parse(d).getDay()===0;
+  const vid = sun ? [{id:"vid",title:"Video Sunday",meta:"",items:[["Slow-mo video to Coach Brooks","3–5 throws","From the side, full body in frame"]],text:true}] : [];
+  if(ty==="R") return [{id:"arm",title:"Arm care",meta:"~20 min",items:fit(ARM_FULL),arm:true},...vid];
+  if(ty==="L") return [{id:"arm",title:"Light arm care",meta:"~8 min",items:fit(ARM_LIGHT),arm:true},...vid];
+  const light = !!lightWhy(d), t = T();
+  const wm = light ? null : warmItems(wi,ty);
+  const thr = light ? [t.P?["Catch play 45–60 ft","20 throws","Easy. That's it today."]:t.tgt?["Easy throws into the "+t.tgt,"20 throws","Easy. That's it today."]:null].filter(Boolean) : throwItems(wi,ty);
+  return [
+    {id:"pre",title:"Arm care",meta:"~8 min",items:fit(ARM_PRE),arm:true},
+    ...(wm?[{id:"warm",title:has("plyo")?"Plyo drills":"Net / wall drills",meta:"~5 min",items:wm,pct:"50%"}]:[]),
+    {id:"throw",title:light?"Light version":"Throwing",meta:"",items:thr,pct:light?"50%":null},
+    {id:"post",title:"Arm care · after",meta:"~5 min",items:fit(ARM_POST),arm:true},
+    ...vid
+  ];
+}
+const ck = (d,b) => ((checks[d]||{})[b]||[]);
+const blockDone = (d,b) => b.items.length>0 && ck(d,b.id).filter(Boolean).length >= b.items.length;
+const armDone = d => blocksFor(d).filter(b=>b.arm).every(b=>blockDone(d,b));
+const dayDone = d => {const b=blocksFor(d); return b.length>0 && b.every(x=>blockDone(d,x))};
+
+// ================= intent helpers =================
+const PCT_RE=/(\d+)(?:–(\d+))?%/;
+function pctOf(t){const m=String(t||"").match(PCT_RE);return m?m[0]:null}
+function pctTop(p){const m=String(p||"").match(PCT_RE);return m?+(m[2]||m[1]):0}
+function pcol(p){const n=pctTop(p);return n>=85?"#ff8a5c":n>=75?"#E9B93A":n>=65?"#6fa8ff":"#4CC38E"}
+function ilabel(p){const n=pctTop(p);return n>=80?"Hard":n>=65?"Firm":"Easy"}
+function cleanDose(t){return String(t||"").replace(/\s*at\s+\d+(?:–\d+)?%/,"")}
+function dayPct(d){const ty=typeOf(d);if(!THROW(ty))return null;if(lightWhy(d))return "50%";return DAYPCT[ty][weekOf(d)]}
+function itemPct(it,bp){return pctOf(it[1])||pctOf(it[2])||bp||null}
+const needsRest = (it,p) => /^Fly ball|^Self-toss|^Ground ball|^Rolled ball|^Come back/.test(it[0]) && pctTop(p)>=80;
+
+// ================= text links =================
+const smsHref = body => "sms:?&body="+encodeURIComponent(body);
+function txtBody(kind){
+  if(kind==="vid") return "Hey Coach, it's Bryson. Here's my slow-mo video for this week.";
+  if(kind==="arm") return "Hey Coach, it's Bryson. My arm check today was low. ";
+  return "Hey Coach, it's Bryson. ";
+}
+
+// ================= main render =================
+let wk=0, sel=null, openSteps=new Set(), openFor=null, openHow=new Set(), STEPKEYS=[];
+function dates(){const a=[];for(let i=0;i<LEN;i++)a.push(addDays(cfg.start,i));return a}
+
+function init(){
+  document.getElementById("setup").hidden = true;
+  document.getElementById("main").hidden = false;
+  sel = inProg(todayIso) ? todayIso : (todayIso<cfg.start ? cfg.start : END());
+  wk = weekOf(sel);
+  document.getElementById("txtMain").href = smsHref(txtBody());
+  renderAll();
+}
+function renderAll(){ renderTop(); render(); }
+function renderTop(){
+  document.getElementById("hsub").textContent = "Outfield throwing + arm care · "+fmt(cfg.start)+" – "+fmt(END());
+  const all = dates(), done = all.filter(dayDone).length, pct = done/LEN;
+  let big, r;
+  if(todayIso < cfg.start){ const n=Math.round((parse(cfg.start)-parse(todayIso))/86400000); big = n===1?"Starts tomorrow":`Starts in ${n} days`; r = DOWL[parse(cfg.start).getDay()]+", "+fmt(cfg.start); }
+  else if(todayIso <= END()){ big = `Day ${Math.round((parse(todayIso)-parse(cfg.start))/86400000)+1} <small>of ${LEN}</small>`; r = `Week <b>${weekOf(todayIso)+1}</b> · ${WEEKS[weekOf(todayIso)].name}`; }
+  else { big = "Program done 💪"; r = "Follow CCRI's plan"; }
+  let s=0, x=todayIso<=END()?todayIso:END(); if(!armDone(x)) x=addDays(x,-1);
+  while(x>=cfg.start && armDone(x)){s++; x=addDays(x,-1)}
+  document.getElementById("prog").innerHTML = `<div class="row"><div class="big">${big}</div><div class="r">${r}<br><b>${done}</b> / ${LEN} days done · ${s} 🔥 arm care</div></div>
+    <div class="bar"><div class="fill" style="width:${(pct*100).toFixed(1)}%"></div><img class="knob" src="apple-touch-icon.png" alt="" style="left:${Math.max(2,pct*100).toFixed(1)}%"></div>`;
+}
+function render(){
+  const all = dates();
+  document.getElementById("weeks").innerHTML = WEEKS.map((w,i)=>`<button class="wk" type="button" aria-pressed="${i===wk}" data-w="${i}"><div class="a">WK${i+1}</div><div class="b">${fmt(all[i*7]).replace(" ","&nbsp;")}</div></button>`).join("");
+  const W = WEEKS[wk];
+  document.getElementById("phase").innerHTML = `<div class="t">Week ${wk+1} · ${W.name}</div><p><b style="color:var(--fg)">${fmt(all[wk*7])} – ${fmt(all[wk*7+6])}.</b> ${W.sum}</p>`;
+  document.getElementById("days").innerHTML = all.slice(wk*7,wk*7+7).map(d=>{
+    const ty=typeOf(d), dt=parse(d);
+    return `<button class="d${d===todayIso?" today":""}${dayDone(d)?" done":""}" type="button" style="--c:${C[ty]}" aria-pressed="${d===sel}" data-d="${d}"><div class="dw">${DOW[dt.getDay()]}</div><div class="dn">${dt.getDate()}</div><div class="dt">${SHORT[ty]}</div></button>`;
+  }).join("");
+  renderDay();
+  const tb = document.getElementById("todayBtn");
+  tb.hidden = !(inProg(todayIso) && sel!==todayIso);
+  const sd = document.querySelector(".d[aria-pressed=true]"); if(sd) sd.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+function itemHTML(b,i,it,on,p,dp){
+  const hk=b+"|"+i, H=howFor(it[0]), hopen=openHow.has(hk);
+  const hbtn = H?`<button class="htb" type="button" data-how="${hk}" aria-expanded="${hopen}">How</button>`:"";
+  const hbox = H&&hopen?`<div class="htx">${H[0]}<br><b>Cue:</b> ${H[1]}${H[2]?`<br><b>${H[2].startsWith("Stop")?"":"Note: "}</b>${H[2]}`:""}</div>`:"";
+  const chip = p && p!==dp ? `<span class="pct" style="--pc:${pcol(p)}">${p}</span>` : "";
+  const how = String(it[2]||"").replace(/\s*\d+(?:–\d+)?% max\.?/,"").trim();
+  const rest = needsRest(it,p) ? `<button class="rest" type="button">Rest 30s</button>` : "";
+  return `<div class="item${on?" on":""}" data-b="${b}" data-i="${i}"><div class="box">${on?"✓":""}</div><div style="flex:1;min-width:0"><div style="display:flex;align-items:baseline"><div class="what">${it[0]}${chip}${hbtn}</div><div class="dose">${cleanDose(it[1])}</div></div>${how?`<div class="how">${how}</div>`:""}${rest}${hbox}</div></div>`;
+}
+function stepHTML(key,num,title,meta,inner,done){
+  return `<details class="step${done?" done":""}" data-step="${key}"${openSteps.has(key)?" open":""}><summary><span class="num">${done?"✓":num}</span><span class="st">${title}</span><span class="sm">${meta}</span><span class="chev">›</span></summary><div class="body">${inner}</div></details>`;
+}
+function renderDay(){
+  const ty = typeOf(sel), el = document.getElementById("day");
+  if(!ty){el.innerHTML="";return}
+  if(openFor!==sel){openSteps=new Set();openHow=new Set();openFor=sel}
+  const dt = parse(sel), col = C[ty], dp = dayPct(sel), wi = weekOf(sel);
+  let h = `<div class="dhead"><div><span class="tag" style="--c:${col}">${NAMES[ty]}</span><div class="t" style="margin-top:6px;color:${col}">${DOW[dt.getDay()]} ${fmt(sel)}</div><div class="dt2">Week ${wi+1} · ${WEEKS[wi].name}</div></div>${dp?`<div class="ipill" style="--pc:${pcol(dp)}"><div class="v">${dp}</div><div class="k">${ilabel(dp)} intent</div></div>`:""}</div><div class="stack">`;
+  // 4th day prompt
+  if(wi>=3 && (cfg.fourth===null || cfg.fourth===undefined)){
+    const open = [0,1,2,3,4,5,6].filter(x=>!cfg.throwDays.includes(x));
+    h += `<div class="card4"><div class="t">Week 4: add a 4th throw day?</div><p>Only if weeks 1–3 felt good: no pain, normal soreness. It's an easy catch day. Pick the day that works best.</p><div class="dpick" style="grid-template-columns:repeat(${open.length},1fr)">${open.map(x=>`<button class="dp" type="button" data-fourth="${x}">${DOW[x]}</button>`).join("")}</div><button class="back" type="button" data-fourth="-1" style="margin-top:6px">Not yet, stay at 3 days</button></div>`;
+  }
+  const notes = {};
+  notes[cfg.start] = "Day 1. Welcome to CCRI baseball, Bryson. Start easy. Today's about feel, not effort.";
+  notes["2026-12-24"] = "Christmas Eve. Get it in early, then enjoy the night.";
+  notes["2026-12-25"] = "Merry Christmas. Busy today? Move it to tomorrow. Don't double up.";
+  notes["2027-01-01"] = "Happy New Year. Busy today? Move it to tomorrow. Don't double up.";
+  notes[END()] = "Last day. Great work. From here, follow CCRI's plan and keep the daily arm care.";
+  if(notes[sel]) h += `<div class="note">${notes[sel]}</div>`;
+  const why = THROW(ty) ? lightWhy(sel) : null;
+  if(why==="before") h += `<div class="warn"><b>Light version today.</b> No hard throws. Arm care plus easy catch only. Text Coach Brooks how it feels.</div><a class="txt" href="${smsHref(txtBody("arm"))}">💬 Text Coach Brooks</a>`;
+  if(why==="after") h += `<div class="warn"><b>Light version today</b> because your arm was a 1 or 2 after your last throw day. If it feels like a 4 or 5 now, tap it in step 1 to get the full day back.</div>`;
+  let n = 0;
+  const gauge = (key,cur,attr,title) => { n++;
+    const inner = `<div class="armchk">${[1,2,3,4,5].map(v=>`<button type="button" data-${attr}="${v}" aria-pressed="${cur===v}" style="--c:${v<=2?"#ff6b5a":"var(--t-easy)"}">${v}</button>`).join("")}</div>`;
+    return stepHTML(key,n,title,cur?`<b>${cur}</b> / 5`:"1 bad · 5 great",inner,!!cur); };
+  if(THROW(ty)) h += gauge("gb",feel[sel]||0,"feel","Arm check");
+  const blocks = blocksFor(sel);
+  for(const b of blocks){
+    const c = ck(sel,b.id), done = blockDone(sel,b);
+    if(b.id==="throw" && !b.items.length){ h += `<div class="warn"><b>You need a partner, a net or a wall to throw.</b> Tap 🧰 Equipment below to update what you have.</div>`; continue; }
+    let inner = b.items.map((it,i)=>itemHTML(b.id,i,it,c[i],itemPct(it,b.pct),dp)).join("");
+    if(b.text) inner += `<a class="txt sm" href="${smsHref(txtBody("vid"))}">💬 Send it to Coach Brooks</a>`;
+    n++;
+    h += stepHTML(b.id,n,b.title,`${b.meta?b.meta+" · ":""}${c.filter(Boolean).length}/${b.items.length}`,inner,done);
+  }
+  if(THROW(ty)){
+    const a = after[sel]||0;
+    h += gauge("ga",a,"after","Arm check · after");
+    if(a && a<=2) h += `<div class="warn"><b>Text Coach Brooks tonight.</b> Your next throw day starts as the light version.</div><a class="txt" href="${smsHref(txtBody("arm"))}">💬 Text Coach Brooks</a>`;
+  }
+  h += `</div>`;
+  el.innerHTML = h;
+  STEPKEYS=[...el.querySelectorAll("details.step")].map(x=>x.dataset.step);
+}
+function advance(key){const i=STEPKEYS.indexOf(key);openSteps.delete(key);if(i>-1&&i+1<STEPKEYS.length)openSteps.add(STEPKEYS[i+1]);}
+document.addEventListener("toggle",e=>{const d=e.target; if(d.classList&&d.classList.contains("step")){d.open?openSteps.add(d.dataset.step):openSteps.delete(d.dataset.step)}},true);
+
+document.getElementById("main").addEventListener("click",e=>{
+  const w = e.target.closest(".wk"); if(w){wk=+w.dataset.w; const all=dates(); sel = (weekOf(todayIso)===wk && inProg(todayIso)) ? todayIso : all[wk*7]; render(); return}
+  const d = e.target.closest(".d"); if(d){sel=d.dataset.d; render(); return}
+  const r = e.target.closest(".rest"); if(r){startRest(r); return}
+  const hb = e.target.closest("[data-how]"); if(hb){e.preventDefault(); const k=hb.dataset.how; openHow.has(k)?openHow.delete(k):openHow.add(k); renderDay(); return}
+  const fo = e.target.closest("[data-fourth]"); if(fo){cfg.fourth=+fo.dataset.fourth; store.set("cfg",cfg); renderAll(); return}
+  const f = e.target.closest("[data-feel]"); if(f){const v=+f.dataset.feel; feel[sel]=feel[sel]===v?0:v; store.set("feel",feel); if(feel[sel]) advance("gb"); renderAll(); return}
+  const a = e.target.closest("[data-after]"); if(a){const v=+a.dataset.after; after[sel]=after[sel]===v?0:v; store.set("after",after); if(after[sel]) openSteps.delete("ga"); renderAll(); return}
+  if(e.target.closest("a")) return;
+  const it = e.target.closest(".item"); if(it){
+    const b=it.dataset.b, i=+it.dataset.i;
+    const blk = blocksFor(sel).find(x=>x.id===b), was = blk && blockDone(sel,blk);
+    checks[sel]=checks[sel]||{}; const c=checks[sel][b]||[]; c[i]=!c[i]; checks[sel][b]=c; store.set("checks",checks);
+    if(blk && !was && blockDone(sel,blk)) advance(b);
+    renderAll();
+  }
+});
+document.getElementById("todayBtn").addEventListener("click",()=>{sel=todayIso; wk=weekOf(sel); render(); window.scrollTo({top:0,behavior:"smooth"})});
+document.getElementById("mySetup").addEventListener("click",()=>openSetup("sum",true));
+document.getElementById("chDays").addEventListener("click",()=>openSetup("days",true));
+document.getElementById("chEq").addEventListener("click",()=>openSetup("eq",true));
+
+// rest timer
+let restT=null;
+function startRest(btn){
+  if(restT){clearInterval(restT.id); if(restT.btn){restT.btn.classList.remove("run");restT.btn.textContent="Rest 30s";}}
+  let n=30; btn.classList.add("run"); btn.classList.remove("go"); btn.textContent=n+"s";
+  const id=setInterval(()=>{n--; if(n>0){btn.textContent=n+"s"} else {clearInterval(id); restT=null; btn.classList.remove("run"); btn.classList.add("go"); btn.textContent="Go ✓"; try{navigator.vibrate&&navigator.vibrate([150,80,150])}catch(e){} setTimeout(()=>{btn.classList.remove("go");btn.textContent="Rest 30s"},4000)}},1000);
+  restT={id,btn};
+}
+// swipe between days
+(function(){let x0=null,y0=null;const z=document.getElementById("main");
+  z.addEventListener("touchstart",e=>{if(e.target.closest(".days,.dpick"))return;const t=e.touches[0];x0=t.clientX;y0=t.clientY},{passive:true});
+  z.addEventListener("touchend",e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    if(Math.abs(dx)>70&&Math.abs(dy)<45){const j=addDays(sel,dx<0?1:-1);if(inProg(j)){sel=j;wk=weekOf(sel);render()}}},{passive:true});
+})();
+
+// ================= setup =================
+let draft=null, sstep="welcome", editing=false, err="";
+const adj = (a,b) => {const x=Math.abs(a-b);return x===1||x===6};
+function openSetup(step,isEdit){
+  editing=!!isEdit; err="";
+  draft = cfg ? JSON.parse(JSON.stringify(cfg)) : {eq:{},throwDays:[],hardDays:[],fourth:null};
+  if(step==="days"){draft.throwDays=[];draft.hardDays=[];}
+  sstep=step; document.getElementById("setup").hidden=false; document.getElementById("todayBtn").hidden=true; renderSetup();
+}
+function dotsHTML(i){return `<div class="dots">${[0,1,2,3].map(k=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>`}
+function renderSetup(){
+  const el=document.getElementById("setup"); let h=`<div class="sw">`;
+  if(sstep==="welcome"){
+    h += `${dotsHTML(0)}<img class="slogo" src="apple-touch-icon.png" alt="CCRI"><h1 class="sh">Welcome to CCRI,<br><span>Bryson</span></h1>
+      <p class="sp">This is your 6-week throwing program to get your arm back in baseball shape after football. You'll start easy and build every week. By the end of January you'll be throwing like an outfielder again.</p>
+      <p class="sp" style="color:var(--muted);font-size:14px">Takes about a minute to set up. Your plan is built around the gear you have and the days that work for you.</p>
+      <button class="go" type="button" data-next="eq">Let's set it up</button>`;
+  } else if(sstep==="eq"){
+    h += `${dotsHTML(1)}<h1 class="sh">What do you<br><span>have?</span></h1><p class="sp">Check everything you can use. Your drills will match it.</p>
+      <div class="opts">${EQ.map(([k,ic,l,s])=>`<button class="opt" type="button" data-eq="${k}" aria-pressed="${!!draft.eq[k]}"><span class="ic">${ic}</span><span><div class="ol">${l}</div><div class="os">${s}</div></span></button>`).join("")}</div>
+      <div class="serr">${err}</div>
+      <button class="go" type="button" data-next="${editing?"build":"days"}">${editing?"Save":"Next"}</button>${editing?`<button class="back" type="button" data-next="sum">Cancel</button>`:`<button class="back" type="button" data-next="welcome">Back</button>`}`;
+  } else if(sstep==="days"){
+    h += `${dotsHTML(2)}<h1 class="sh">Pick your<br><span>3 throw days</span></h1><p class="sp">Which 3 days each week can you throw? Pick the days you can count on.</p>
+      <div class="dpick">${DOW.map((d,i)=>`<button class="dp" type="button" data-td="${i}" aria-pressed="${draft.throwDays.includes(i)}">${d}</button>`).join("")}</div>
+      <p class="sp" style="font-size:14px;color:var(--muted)">${draft.throwDays.length}/3 picked. The other days are arm care, about 20 minutes.</p>
+      <div class="serr">${err}</div>
+      <button class="go" type="button" data-next="hard" ${draft.throwDays.length===3?"":"disabled"}>Next</button><button class="back" type="button" data-next="${editing?"sum":"eq"}">${editing?"Cancel":"Back"}</button>`;
+  } else if(sstep==="hard"){
+    const td=[...draft.throwDays].sort();
+    h += `${dotsHTML(3)}<h1 class="sh">Pick your<br><span>2 hard days</span></h1><p class="sp">Hard days are your field days: long toss and outfield throws. Pick 2 of your throw days. They can't be back to back.</p>
+      <div class="dpick">${DOW.map((d,i)=>`<button class="dp hard" type="button" data-hd="${i}" aria-pressed="${draft.hardDays.includes(i)}" ${td.includes(i)?"":"disabled"}>${d}</button>`).join("")}</div>
+      <div class="serr">${err}</div>
+      <button class="go" type="button" data-next="build" ${draft.hardDays.length===2?"":"disabled"}>Build my program</button><button class="back" type="button" data-next="days">Back</button>`;
+  } else if(sstep==="build"){
+    const lines=["Checking your equipment","Setting your hard days: "+[...draft.hardDays].sort().map(x=>DOWL[x]).join(" & "),"Laying out your 6 weeks","Matching every drill to your gear"];
+    h += `<div class="build"><img src="apple-touch-icon.png" alt="CCRI"><div class="bt">Building your program…</div><ul>${lines.map(l=>`<li>${l}</li>`).join("")}</ul></div>`;
+    el.innerHTML = h+`</div>`;
+    const lis=[...el.querySelectorAll(".build li")];
+    lis.forEach((li,i)=>setTimeout(()=>li.classList.add("in"),250+i*380));
+    setTimeout(()=>{
+      if(!draft.start){ draft.start = todayIso>FIRST ? todayIso : FIRST; }
+      if(cfg && cfg.fourth!=null && draft.throwDays.includes(cfg.fourth)) draft.fourth=null;
+      cfg = draft; store.set("cfg",cfg); sstep="sum"; renderSetup();
+    },1900);
+    return;
+  } else if(sstep==="sum"){
+    const c=cfg, eqs=EQ.filter(e=>c.eq[e[0]]).map(e=>e[1]+" "+e[2]).join(", ")||"None checked";
+    const easy=c.throwDays.filter(x=>!c.hardDays.includes(x)).sort();
+    h += `<img class="slogo" src="apple-touch-icon.png" alt="CCRI"><h1 class="sh">You're <span>set</span></h1><p class="sp">Here's your plan, Bryson. Tap Edit to change anything.</p>
+      <div class="sumc">
+        <div class="r"><div class="k">Dates</div><div class="v g">${fmt(c.start)} – ${fmt(addDays(c.start,LEN-1))} · 6 weeks</div></div>
+        <div class="r"><div class="k">Hard days</div><div class="v g">${[...c.hardDays].sort().map(x=>DOWL[x]).join(" & ")}<button class="ed" type="button" data-next="days">Edit</button></div></div>
+        <div class="r"><div class="k">Easy throw day</div><div class="v">${easy.map(x=>DOWL[x]).join(", ")}</div></div>
+        <div class="r"><div class="k">4th day (wk 4+)</div><div class="v">${c.fourth!=null&&c.fourth>=0?DOWL[c.fourth]:c.fourth===-1?"Staying at 3":"You'll pick in week 4"}</div></div>
+        <div class="r"><div class="k">Other days</div><div class="v">Arm care, ~20 min</div></div>
+        <div class="r"><div class="k">Equipment</div><div class="v" style="font-weight:500;font-size:14px">${eqs}<button class="ed" type="button" data-next="eq">Edit</button></div></div>
+      </div>
+      <div class="note">Arm care every day, an arm check before and after you throw, and a slow-mo video to Coach Brooks every Sunday.</div>
+      <button class="go" type="button" data-done="1">${editing?"Back to my program":"Let's go"}</button>`;
+  }
+  el.innerHTML = h+`</div>`; el.scrollTop=0;
+}
+document.getElementById("setup").addEventListener("click",e=>{
+  const q=e.target.closest("[data-eq]"); if(q){const k=q.dataset.eq; draft.eq[k]=!draft.eq[k]; err=""; renderSetup(); return}
+  const td=e.target.closest("[data-td]"); if(td){const i=+td.dataset.td; err="";
+    if(draft.throwDays.includes(i)) draft.throwDays=draft.throwDays.filter(x=>x!==i);
+    else if(draft.throwDays.length<3) draft.throwDays.push(i); else err="You picked 3. Tap one to unpick it first.";
+    draft.hardDays=draft.hardDays.filter(x=>draft.throwDays.includes(x)); renderSetup(); return}
+  const hd=e.target.closest("[data-hd]"); if(hd){const i=+hd.dataset.hd; err="";
+    if(draft.hardDays.includes(i)) draft.hardDays=draft.hardDays.filter(x=>x!==i);
+    else if(draft.hardDays.length>=2) err="You picked 2. Tap one to unpick it first.";
+    else if(draft.hardDays.length===1 && adj(draft.hardDays[0],i)) err="Hard days can't be back to back. Pick two days with at least one day between.";
+    else draft.hardDays.push(i);
+    renderSetup(); return}
+  const nx=e.target.closest("[data-next]"); if(nx){
+    const to=nx.dataset.next;
+    if(sstep==="sum"){ draft=JSON.parse(JSON.stringify(cfg)); editing=true; }
+    if(sstep==="eq" && (to==="days"||to==="build") && !draft.eq.partner && !draft.eq.net && !draft.eq.wall && !(draft.eq.field&&draft.eq.bucket)){err="You need at least a partner, a net or a wall to throw with.";renderSetup();return}
+    if(to==="sum" && editing){ draft=JSON.parse(JSON.stringify(cfg)); }
+    if(to==="days"){draft.throwDays=draft.throwDays||[];}
+    err=""; sstep=to; renderSetup(); return}
+  if(e.target.closest("[data-done]")){ init(); }
+});
+
+// ================= boot =================
+if(cfg && cfg.start && cfg.throwDays && cfg.throwDays.length===3 && cfg.hardDays.length===2) init();
+else openSetup("welcome",false);
+</script>
+</body>
+</html>

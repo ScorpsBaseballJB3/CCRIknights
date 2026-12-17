@@ -357,10 +357,10 @@ function T(){
       : tgt ? ["Extra throws into the "+tgt, n+" throws", "From 60 ft. Smooth and loose."] : null,
     line:(n,p) => P ? ["Come back in on a line","×"+n+" at "+p,"Walk back in toward your partner"] : null,
     crow,
-    fly:(base,n,p) => (P&&F) ? ["Fly ball → throw to "+base,"×"+n+" at "+p,"Partner throws or hits you fly balls"]
+    fly:(base,n,p) => (P&&F) ? ["Fly ball → throw to "+base,"×"+n+" at "+p,"Partner stands at the base, throws or hits you a fly, then catches your throw"]
       : (F&&BK) ? ["Self-toss fly → throw to "+base,"×"+n+" at "+p,"Toss it high, catch, crow hop, throw"]
       : crow(90,n,p),
-    gb:(base,n,p) => (P&&F) ? ["Ground ball → throw to "+base,"×"+n+" at "+p,"Partner rolls or hits it at you"]
+    gb:(base,n,p) => (P&&F) ? ["Ground ball → throw to "+base,"×"+n+" at "+p,"Partner stands at the base, rolls or hits it to you, then catches your throw"]
       : (F&&BK) ? ["Rolled ball → throw to "+base,"×"+n+" at "+p,"Roll it out, charge it, crow hop, throw"]
       : crow(90,n,p),
     foot:() => ["Drop steps + routes","×6 each way","No throw. Footwork only."]
@@ -454,8 +454,8 @@ const HOWTO=[
  [/^Come back in/,"Walk back in toward your partner, throwing on a line.","Stay at the % shown. Clean and on a line."],
  [/^Crow-hop throws/,"Ball in glove, step with your glove-side foot, hop through with your throwing-side foot, then throw.","Hop toward the target, not up. Get your chest over your front leg."],
  [/^Drop steps/,"Ready stance. Drop step back on a 45 to each side and run 10–15 yards like a ball is over your head. Then in on a line.","First step goes back, not up. Eyes on the imaginary ball."],
- [/^Fly ball|^Self-toss fly/,"Catch the fly ball moving forward, crow hop and throw through to the base.","Catch it on your throwing side. Throw on a line, through the cutoff.","Stop if: the arm feels off. Full rest between throws."],
- [/^Ground ball|^Rolled ball/,"Charge the ball, field it on your glove side, crow hop and throw.","Under control. Field it, then throw."],
+ [/^Fly ball|^Self-toss fly/,"Your partner stands at the base and throws (or hits) you a fly ball. Catch it moving forward, crow hop and throw it back to him at the base. No partner: toss it up yourself, then throw toward the base and collect the balls after.","Catch it on your throwing side. Throw on a line, through the cutoff.","Stop if: the arm feels off. Full rest between throws."],
+ [/^Ground ball|^Rolled ball/,"Your partner stands at the base and rolls (or hits) you a ground ball. Charge it, field it, crow hop and throw it back to him. Home on one hop = the throw bounces once before it gets to him.","Under control. Field it, then throw."],
  [/^Slow-mo video/,"Set your phone up from the side, full body in frame. Film 3–5 throws in slow-mo and text it to Coach Brooks.","If you're not throwing today, film a few easy throws or send it from your next throw day."]
 ];
 function howFor(name){const h=HOWTO.find(x=>x[0].test(name));return h?h.slice(1):null}

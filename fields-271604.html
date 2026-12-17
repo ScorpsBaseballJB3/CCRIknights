@@ -492,7 +492,7 @@ function itemPct(it,bp){return pctOf(it[1])||pctOf(it[2])||bp||null}
 const needsRest = (it,p) => /^Fly ball|^Self-toss|^Ground ball|^Rolled ball|^Come back/.test(it[0]) && pctTop(p)>=80;
 
 // ================= text links =================
-const smsHref = body => "sms:?&body="+encodeURIComponent(body);
+const smsHref = body => "sms:+14015332058?&body="+encodeURIComponent(body);
 function txtBody(kind){
   if(kind==="vid") return "Hey Coach, it's Bryson. Here's my slow-mo video for this week.";
   if(kind==="arm") return "Hey Coach, it's Bryson. My arm check today was low. ";

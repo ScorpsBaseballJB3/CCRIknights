@@ -136,6 +136,10 @@ details.how2[open] summary::after{content:"–"}
 .todayBtn{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:11px 22px;font:800 18px var(--display);text-transform:uppercase;letter-spacing:.05em;box-shadow:0 6px 20px rgba(0,0,0,.55);cursor:pointer;z-index:5}
 .nf{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;color:var(--silver);font:700 15px var(--body);cursor:pointer;text-align:center}
 .nf.on{border-style:solid;border-color:var(--gold);color:var(--gold)}
+.setup{padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.setup .sh2{font:800 17px var(--display);text-transform:uppercase;color:var(--gold)}
+.setup svg{display:block;width:100%;max-width:340px;margin:6px auto}
+.setup ol{margin:4px 0 0;padding-left:20px;color:var(--silver);font-size:14px}
 [hidden]{display:none!important}
 
 /* ---------- setup ---------- */
@@ -357,10 +361,10 @@ function T(){
       : tgt ? ["Extra throws into the "+tgt, n+" throws", "From 60 ft. Smooth and loose."] : null,
     line:(n,p) => P ? ["Come back in on a line","×"+n+" at "+p,"Walk back in toward your partner"] : null,
     crow,
-    fly:(base,n,p) => (P&&F) ? ["Fly ball → throw to "+base,"×"+n+" at "+p,"Partner tosses a short fly from 30–40 ft away. Throw to a bucket or cone on the base."]
+    fly:(base,n,p) => (P&&F) ? ["Fly ball → throw to "+base,"×"+n+" at "+p,"Short fly from your partner"]
       : (F&&BK) ? ["Self-toss fly → throw to "+base,"×"+n+" at "+p,"Toss it high, catch, crow hop, throw"]
       : crow(90,n,p),
-    gb:(base,n,p) => (P&&F) ? ["Ground ball → throw to "+base,"×"+n+" at "+p,"Partner rolls it from 30–40 ft away. Throw to a bucket or cone on the base."]
+    gb:(base,n,p) => (P&&F) ? ["Ground ball → throw to "+base,"×"+n+" at "+p,"Ground ball from your partner"]
       : (F&&BK) ? ["Rolled ball → throw to "+base,"×"+n+" at "+p,"Roll it out, charge it, crow hop, throw"]
       : crow(90,n,p),
     foot:() => ["Drop steps + routes","×6 each way","No throw. Footwork only."]
@@ -459,6 +463,27 @@ const HOWTO=[
  [/^Slow-mo video/,"Set your phone up from the side, full body in frame. Film 3–5 throws in slow-mo and text it to Coach Brooks.","If you're not throwing today, film a few easy throws or send it from your next throw day."]
 ];
 function howFor(name){const h=HOWTO.find(x=>x[0].test(name));return h?h.slice(1):null}
+
+// ================= field setup card =================
+function SETUP(){
+  const P=has("partner");
+  return `<div class="setup"><div class="sh2">Field setup for the base throws</div>
+  <svg viewBox="0 0 320 180" role="img" aria-label="Setup: you in the outfield, partner 30 to 40 feet in front of you, bucket on the base">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#E9B93A"/></marker>
+    <marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#9fb3c8"/></marker></defs>
+    <path d="M160 172 L20 32 A198 198 0 0 1 300 32 Z" fill="#12321f" stroke="#24392c"/>
+    <path d="M160 172 L205 127 L160 82 L115 127 Z" fill="#3a2e1c" stroke="#5a4a2c"/>
+    <rect x="152" y="74" width="16" height="16" rx="2" fill="#E9B93A" transform="rotate(45 160 82)"/>
+    <text x="160" y="110" text-anchor="middle" font-size="12" fill="#E9B93A" font-weight="800">BUCKET</text>
+    <circle cx="70" cy="30" r="11" fill="#4CC38E"/><text x="70" y="13" text-anchor="middle" font-size="12" fill="#4CC38E" font-weight="800">YOU</text>
+    ${P?`<circle cx="92" cy="72" r="10" fill="#9fb3c8"/><text x="58" y="94" text-anchor="middle" font-size="12" fill="#c9d6cd" font-weight="800">PARTNER</text>
+    <line x1="88" y1="62" x2="76" y2="42" stroke="#9fb3c8" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ah2)"/>
+    <text x="36" y="58" text-anchor="middle" font-size="11" fill="#93a69a">30–40 ft</text>`:""}
+    <path d="M83 28 Q130 30 150 70" fill="none" stroke="#E9B93A" stroke-width="3" marker-end="url(#ah)"/>
+    <text x="210" y="40" text-anchor="middle" font-size="11" fill="#E9B93A" font-weight="700">your throw</text>
+  </svg>
+  <ol><li>Put a bucket or cone on the base you're throwing to.</li>${P?"<li>Your partner stands 30–40 ft in front of you with the balls.</li><li>He feeds you, you field it, crow hop and throw at the bucket.</li>":"<li>Stand in the outfield with your balls next to you.</li><li>Toss a fly or roll a grounder to yourself, crow hop and throw at the bucket.</li>"}<li>Grab all the balls after each set.</li></ol></div>`;
+}
 
 // ================= blocks =================
 function blocksFor(d){
@@ -586,6 +611,7 @@ function renderDay(){
     const c = ck(sel,b.id), done = blockDone(sel,b);
     if(b.id==="throw" && !b.items.length){ h += `<div class="warn"><b>You need a partner, a net or a wall to throw.</b> Tap 🧰 Equipment below to update what you have.</div>`; continue; }
     let inner = b.items.map((it,i)=>itemHTML(b.id,i,it,c[i],itemPct(it,b.pct),dp)).join("");
+    if(b.id==="throw" && b.items.some(it=>/^Fly ball|^Ground ball|^Self-toss|^Rolled ball/.test(it[0]))) inner = SETUP() + inner;
     if(b.text) inner += `<a class="txt sm" href="${smsHref(txtBody("vid"))}">💬 Send it to Coach Brooks</a>`;
     n++;
     h += stepHTML(b.id,n,b.title,`${b.meta?b.meta+" · ":""}${c.filter(Boolean).length}/${b.items.length}`,inner,done);

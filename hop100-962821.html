@@ -282,6 +282,7 @@ $('#list').addEventListener('click', e => {
     if (confirm('Remove ' + n + ' from the list?')){ state.added = state.added.filter(a => a.n !== n); save(); render(); send({ k:'del', n }); }
     return; }
   const b = e.target.closest('.p'); if (!b) return;
+  if (!url){ toast('Check-offs open once the sheet is hooked up'); return; }
   if (!who){ toast('Pick Joe or Kevin first'); document.querySelector('.who').scrollIntoView({behavior:'smooth', block:'center'}); return; }
   const n = b.dataset.n, on = !state.checks[n];
   if (!on && !confirm('Uncheck ' + n + '?')) return;
@@ -289,6 +290,7 @@ $('#list').addEventListener('click', e => {
   save(); render(); send({ k:'chk', n, on, by: who });
 });
 $('#addbtn').onclick = () => {
+  if (!url){ toast('Adding opens once the sheet is hooked up'); return; }
   const n = $('#an').value.trim().replace(/\s+/g,' '), y = $('#ay').value.trim();
   if (!n){ toast('Type a name'); return; }
   if (!/20\d\d/.test(y)){ toast('Add a year, like 2026'); return; }
@@ -301,8 +303,8 @@ $('#addbtn').onclick = () => {
 function save(){ LS.set('checks', state.checks); LS.set('added', state.added); }
 function syncText(){
   const el = $('#sync');
-  $('#setup').classList.toggle('hidden', !!url);
-  if (!url){ el.textContent = 'Not connected yet. Check marks are only saving on this phone.'; el.className = 'sync bad'; return; }
+  $('#setup').classList.add('hidden');
+  if (!url){ el.textContent = 'Check-offs are locked until the Google Sheet is hooked up. Coming soon.'; el.className = 'sync bad'; return; }
   if (failed){ el.textContent = "Couldn't reach the sheet. Will keep trying."; el.className = 'sync bad'; return; }
   el.className = 'sync';
   el.textContent = pending ? 'Saving…' : (lastOk ? 'Synced with Kevin & Joe ✓' : 'Connecting…');

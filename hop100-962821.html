@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08110c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hop 100">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="apple-touch-icon-hop100.png">
+<link rel="icon" href="icon-hop100-192.png">
+<link rel="manifest" href="hop100-962821.webmanifest">
+<meta property="og:title" content="Hop 100 · Coach Hop's 100th Win Video">
+<meta property="og:image" content="https://scorpsbaseballjb3.github.io/CCRIknights/icon-hop100-512.png">
+<title>Hop 100</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ink:#08110c;--panel:#0f1b14;--panel2:#15261c;--line:#24392c;--fg:#eef3ee;--muted:#93a69a;--silver:#c9d6cd;
+  --green:#0B5D3B;--green-hi:#1E8F62;--gold:#E9B93A;--gold-hi:#f4cf62;--warn:#e8875a;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45;
+  padding:18px max(16px,env(safe-area-inset-right,0px)) calc(60px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+button,input{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;-webkit-user-select:none;user-select:none}
+.wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.hidden{display:none!important}
+
+/* header */
+header{position:relative;padding:18px 16px 16px;border-radius:18px;overflow:hidden;
+  background:radial-gradient(120% 140% at 0% 0%,rgba(30,143,98,.5),rgba(11,93,59,.15) 45%,transparent 70%),linear-gradient(135deg,#0d2a1c,#050c08 70%);
+  border:1px solid rgba(233,185,58,.45);box-shadow:0 0 30px rgba(233,185,58,.10) inset}
+.kick{font-family:var(--display);font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--silver);text-transform:uppercase}
+h1{margin:2px 0 0;font-family:var(--display);font-weight:800;font-size:46px;line-height:.95;letter-spacing:.01em}
+h1 b{color:var(--gold)}
+.sub{color:var(--muted);font-size:14px;margin-top:6px}
+.big100{position:absolute;right:-8px;top:-18px;font-family:var(--display);font-weight:800;font-size:120px;line-height:1;color:rgba(233,185,58,.10);pointer-events:none}
+
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat .n{font-family:var(--display);font-weight:800;font-size:34px;line-height:1}
+.stat .n small{font-size:18px;color:var(--muted);font-weight:700}
+.stat .l{color:var(--muted);font-size:13px;margin-top:4px}
+.bar{height:8px;border-radius:99px;background:#1a2d22;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green-hi),var(--gold));border-radius:99px;transition:width .4s}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card h2{margin:0 0 8px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.04em;text-transform:uppercase}
+.muted{color:var(--muted);font-size:14px}
+
+/* who */
+.who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel2);border-radius:99px;padding:8px 14px;font-weight:600}
+.chip.on{background:var(--gold);color:#16120a;border-color:var(--gold)}
+.chip:active{transform:scale(.97)}
+
+/* buttons */
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-weight:700;font-size:17px;
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#16120a}
+.btn:active{filter:brightness(.92);transform:translateY(1px)}
+.btn.ghost{background:var(--panel2);color:var(--fg);border:1px solid var(--line);font-weight:600;font-size:15px;padding:11px}
+.msg{white-space:pre-wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14.5px;margin:10px 0;color:var(--silver)}
+.msg b{color:var(--gold-hi);font-weight:600}
+
+/* remind */
+.remind{border-color:rgba(232,135,90,.6);background:linear-gradient(135deg,rgba(232,135,90,.14),transparent 70%),var(--panel)}
+.remind .row{display:flex;gap:8px;margin-top:10px}
+.remind .row .btn{font-size:15px;padding:10px}
+
+/* list */
+.search{width:100%;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:12px 14px;font-size:16px}
+.search::placeholder{color:#6f8476}
+.group h3{margin:16px 2px 8px;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.group h3 span{color:var(--muted);letter-spacing:.06em}
+.p{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:11px 12px;margin-bottom:7px;min-height:54px}
+.p:active{background:var(--panel2)}
+.box{flex:0 0 28px;height:28px;border-radius:8px;border:2px solid #4c6656;display:grid;place-items:center;font-weight:800;font-size:17px;color:transparent}
+.p.on{border-color:rgba(76,195,142,.45);background:linear-gradient(90deg,rgba(30,143,98,.18),transparent 70%),var(--panel)}
+.p.on .box{background:var(--green-hi);border-color:var(--green-hi);color:#fff}
+.p .nm{font-weight:600;font-size:16.5px;line-height:1.2}
+.p .yr{color:var(--muted);font-size:13px}
+.p .by{margin-left:auto;text-align:right;font-size:12.5px;color:#8fd3b2;white-space:nowrap}
+.p .x{margin-left:6px;flex:0 0 auto;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:4px 9px;color:var(--muted);font-size:13px}
+.addrow{display:grid;grid-template-columns:1fr 110px;gap:8px;margin-top:8px}
+.addrow input{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:11px 12px;font-size:16px;min-width:0}
+
+.sync{font-size:13px;color:var(--muted);text-align:center}
+.sync.bad{color:var(--warn)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;
+  background:var(--gold);color:#16120a;font-weight:700;padding:10px 18px;border-radius:99px;transition:.25s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* pin */
+#gate{position:fixed;inset:0;background:var(--ink);display:flex;align-items:center;justify-content:center;z-index:20;padding:24px}
+#gate .in{max-width:320px;width:100%;text-align:center}
+#gate img{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 30px rgba(233,185,58,.25)}
+#pin{width:100%;margin:18px 0 10px;text-align:center;font-size:30px;letter-spacing:.4em;border-radius:12px;border:1px solid var(--line);background:var(--panel2);padding:12px}
+#pinerr{color:var(--warn);min-height:20px;font-size:14px}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="in">
+    <img src="icon-hop100-192.png" alt="">
+    <h1 style="margin-top:14px">HOP <b>100</b></h1>
+    <div class="sub">Coaches only. Enter the PIN.</div>
+    <input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off">
+    <button class="btn" id="pinbtn">Open</button>
+    <div id="pinerr"></div>
+  </div>
+</div>
+
+<div class="wrap" id="app">
+  <header>
+    <div class="big100">100</div>
+    <div class="kick">CCRI Knights · Coach Hop</div>
+    <h1>HOP <b>100</b></h1>
+    <div class="sub">Congrats video from former players for Coach Hop's 100th win. Check guys off as their videos come in.</div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="n" id="cnt">0 <small>/ 0</small></div><div class="l">videos in</div><div class="bar"><i id="barfill"></i></div></div>
+    <div class="stat"><div class="n" id="days">0</div><div class="l">days left · due March 3</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Who's checking?</h2>
+    <div class="who">
+      <button class="chip" data-who="Joe">Joe</button>
+      <button class="chip" data-who="Kevin">Kevin</button>
+      <span class="muted" id="whohint">Pick once on this phone.</span>
+    </div>
+  </div>
+
+  <div class="card remind hidden" id="remind">
+    <h2>Reminder: add rosters</h2>
+    <div class="muted">The 2022 and 2026 guys aren't all on the list yet. Add them with the "Add a player" box at the bottom (screenshots from Presto work great).</div>
+    <div class="row"><button class="btn ghost" id="remindlater">Later</button><button class="btn" id="reminddone">Done, added them</button></div>
+  </div>
+
+  <div class="card">
+    <h2>Message to send</h2>
+    <div class="muted">Tap copy, then paste it in a text to each guy.</div>
+    <div class="msg" id="msg"></div>
+    <button class="btn" id="copy">Copy message</button>
+  </div>
+
+  <input class="search" id="q" type="search" placeholder="Search a name…" autocomplete="off">
+  <div id="list"></div>
+
+  <div class="card">
+    <h2>Add a player</h2>
+    <div class="muted">Missing someone? Add him here. Shows up for both of you.</div>
+    <div class="addrow"><input id="an" placeholder="Name"><input id="ay" placeholder="Years" inputmode="numeric"></div>
+    <button class="btn" id="addbtn" style="margin-top:8px">Add player</button>
+  </div>
+
+  <div class="sync" id="sync"></div>
+
+  <div class="card hidden" id="setup">
+    <h2>Connect the Google Sheet</h2>
+    <div class="muted">Until this is connected, check marks only save on this phone. Paste the Web app link (ends in /exec).</div>
+    <div class="addrow" style="grid-template-columns:1fr"><input id="surl" placeholder="https://script.google.com/macros/s/…/exec"></div>
+    <button class="btn" id="sbtn" style="margin-top:8px">Connect</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// Paste the Apps Script Web app link here (ends in /exec). Until then the page saves on each phone only.
+const SCRIPT = '';
+const PIN = '0321';
+const DEADLINE = new Date(2027, 2, 3);
+
+// Former players since Coach Hop took over (2022). Years = seasons found. 2022 and 2026 rosters still to add.
+const PLAYERS = [
+ ['2022',[['James Coleman','2022'],['Monahan (first name?)','2022'],['Pena (first name?)','2022'],['Caleb Harris','2022–23'],['Marcus Botelho','2022–23'],['Jake San Antonio','2022–23'],['Dylan Barlow','2022–23'],['Garrett Bolwell','2022–23'],['Kevin Fay','2022–23'],['Carlos Molines','2022–23']]],
+ ['2023',[['Avery Acuna','2023–24'],['Calvin Battersby','2023–24'],['Noah Cook','2023–24'],['Sean Gallagher','2023–24'],['Josh Lincourt','2023–24'],['Scott Cooper','2023'],['John DeCarmo','2023'],['Max DeLuca','2023'],['Nate Kelly','2023'],['Sam Laurie','2023'],['Dylan Rego','2023'],['Zak Thomas','2023'],['Matthew Winn','2023'],['Vaun Larissa','2023'],['Shaun Quirk','2023'],['Brock Bruneau','2023'],['Andrew Rodrigues','2023'],['Dayton Van Amberg','2023']]],
+ ['2024',[['Aidan Bolwell','2024–25'],['Jake Faiola','2024–25'],['Chris Torres','2024–25'],['Vinny Enright','2024'],['Alex Iannuccilli','2024'],['Elijah Moffat','2024'],['Jacob Poitras','2024'],['Rummy Ramos','2024'],['Owen Tabor','2024'],['Fernando Tavares','2024']]],
+ ['2025',[['Damon Asencio','2025'],['Clyde Boutier','2025'],['Alan Carpenter','2025'],['Darren Clarke','2025'],['Derek De La Cruz','2025'],['Kody Fretts','2025'],['David Linn','2025'],['Noah McParlin','2025'],['Josh Pedus','2025'],['Dylan Perreault','2025'],['Chris Piscione','2025'],['Kelvin Santos','2025'],['Jaiden Torres','2025'],['Michael Traupman','2025']]]
+];
+
+const $ = s => document.querySelector(s);
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem('hop100_'+k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('hop100_'+k, JSON.stringify(v)); }catch(e){} }
+};
+let url = SCRIPT || LS.get('url', '');
+let who = LS.get('who', '');
+let state = { checks: LS.get('checks', {}), added: LS.get('added', []) };
+let pending = 0, lastOk = 0, failed = false;
+
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(()=>el.classList.remove('show'), 1600); }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function firstYear(y){ const m = String(y).match(/20\d\d/); return m ? m[0] : 'Added'; }
+function shortDate(at){ const d = new Date(at); return isNaN(d) ? '' : (d.getMonth()+1)+'/'+d.getDate(); }
+
+// ---------- PIN ----------
+function unlock(){ $('#gate').classList.add('hidden'); LS.set('pin', PIN); init(); }
+if (LS.get('pin','') === PIN) unlock();
+$('#pinbtn').onclick = () => { if ($('#pin').value === PIN) unlock(); else { $('#pinerr').textContent = 'Wrong PIN'; $('#pin').value = ''; } };
+$('#pin').addEventListener('input', () => { if ($('#pin').value.length === 4) $('#pinbtn').click(); });
+$('#pin').addEventListener('keydown', e => { if (e.key === 'Enter') $('#pinbtn').click(); });
+
+// ---------- message ----------
+function message(){
+  const me = who === 'Kevin' ? 'Kevin Fay' : 'Coach Brooks';
+  return `Hey, it's ${me}. Coach Hop is closing in on his 100th win at CCRI, and we're putting together a video of former players congratulating him.\n\nCan you send me a short video (under 30 seconds, phone turned sideways) saying your name, the years you played, and a quick message for Hop? Please send it by March 3.\n\nAndroid users: texting a video to an iPhone makes it blurry, so send me a Google Photos link instead (open the video, tap Share, then Create link).\n\nThanks!`;
+}
+function renderMsg(){
+  $('#msg').innerHTML = esc(message()).replace(/(Android users:[^\n]*)/, '<b>$1</b>');
+}
+$('#copy').onclick = async () => {
+  const t = message();
+  try { await navigator.clipboard.writeText(t); }
+  catch(e){ const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  toast('Copied. Paste it in a text');
+};
+
+// ---------- who ----------
+function renderWho(){
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.who === who));
+  $('#whohint').textContent = who ? '' : 'Pick once on this phone.';
+  $('#remind').classList.toggle('hidden', !(who === 'Joe' && !LS.get('remindDone', false) && Date.now() > LS.get('remindLater', 0)));
+  renderMsg();
+}
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => { who = c.dataset.who; LS.set('who', who); renderWho(); });
+$('#reminddone').onclick = () => { LS.set('remindDone', true); renderWho(); };
+$('#remindlater').onclick = () => { LS.set('remindLater', Date.now() + 2*86400000); renderWho(); toast("I'll remind you in 2 days"); };
+
+// ---------- list ----------
+function allGroups(){
+  const groups = PLAYERS.map(([y, ps]) => [y, ps.map(p => ({ n:p[0], y:p[1], added:false }))]);
+  state.added.forEach(a => {
+    const fy = firstYear(a.y);
+    let g = groups.find(x => x[0] === fy);
+    if (!g){ g = [fy, []]; groups.push(g); }
+    if (!g[1].some(p => p.n.toLowerCase() === a.n.toLowerCase())) g[1].push({ n:a.n, y:a.y, added:true });
+  });
+  groups.sort((a,b) => a[0].localeCompare(b[0]));
+  return groups;
+}
+function render(){
+  const q = $('#q').value.trim().toLowerCase();
+  const groups = allGroups();
+  let total = 0, done = 0, html = '';
+  groups.forEach(([y, ps]) => {
+    total += ps.length; done += ps.filter(p => state.checks[p.n]).length;
+    const shown = q ? ps.filter(p => p.n.toLowerCase().includes(q)) : ps;
+    if (!shown.length) return;
+    const gd = ps.filter(p => state.checks[p.n]).length;
+    html += `<div class="group"><h3>${y === 'Added' ? 'Added' : 'First season ' + y} <span>· ${gd}/${ps.length}</span></h3>`;
+    shown.forEach(p => {
+      const c = state.checks[p.n];
+      html += `<button class="p${c ? ' on' : ''}" data-n="${esc(p.n)}"><span class="box">✓</span>
+        <span><div class="nm">${esc(p.n)}</div><div class="yr">${esc(p.y)}</div></span>
+        <span class="by">${c ? '✓ ' + esc(c.by || '') + ' ' + shortDate(c.at) : ''}</span>
+        ${p.added ? `<span class="x" data-del="${esc(p.n)}">✕</span>` : ''}</button>`;
+    });
+    html += '</div>';
+  });
+  $('#list').innerHTML = html || '<div class="muted" style="text-align:center;padding:12px">No match.</div>';
+  $('#cnt').innerHTML = `${done} <small>/ ${total}</small>`;
+  $('#barfill').style.width = total ? (100*done/total) + '%' : '0';
+}
+$('#q').addEventListener('input', render);
+$('#list').addEventListener('click', e => {
+  const del = e.target.closest('[data-del]');
+  if (del){ e.stopPropagation(); const n = del.dataset.del;
+    if (confirm('Remove ' + n + ' from the list?')){ state.added = state.added.filter(a => a.n !== n); save(); render(); send({ k:'del', n }); }
+    return; }
+  const b = e.target.closest('.p'); if (!b) return;
+  if (!who){ toast('Pick Joe or Kevin first'); document.querySelector('.who').scrollIntoView({behavior:'smooth', block:'center'}); return; }
+  const n = b.dataset.n, on = !state.checks[n];
+  if (!on && !confirm('Uncheck ' + n + '?')) return;
+  if (on) state.checks[n] = { by: who, at: new Date().toISOString() }; else delete state.checks[n];
+  save(); render(); send({ k:'chk', n, on, by: who });
+});
+$('#addbtn').onclick = () => {
+  const n = $('#an').value.trim().replace(/\s+/g,' '), y = $('#ay').value.trim();
+  if (!n){ toast('Type a name'); return; }
+  if (!/20\d\d/.test(y)){ toast('Add a year, like 2026'); return; }
+  if (allGroups().some(([, ps]) => ps.some(p => p.n.toLowerCase() === n.toLowerCase()))){ toast('Already on the list'); return; }
+  state.added.push({ n, y }); save(); render(); send({ k:'add', n, y, by: who });
+  $('#an').value = ''; $('#ay').value = ''; toast('Added ' + n);
+};
+
+// ---------- sync ----------
+function save(){ LS.set('checks', state.checks); LS.set('added', state.added); }
+function syncText(){
+  const el = $('#sync');
+  $('#setup').classList.toggle('hidden', !!url);
+  if (!url){ el.textContent = 'Not connected yet. Check marks are only saving on this phone.'; el.className = 'sync bad'; return; }
+  if (failed){ el.textContent = "Couldn't reach the sheet. Will keep trying."; el.className = 'sync bad'; return; }
+  el.className = 'sync';
+  el.textContent = pending ? 'Saving…' : (lastOk ? 'Synced with Kevin & Joe ✓' : 'Connecting…');
+}
+function send(d){
+  if (!url) return;
+  pending++; syncText();
+  fetch(url, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(Object.assign({ t: PIN }, d)) })
+    .then(() => { failed = false; }).catch(() => { failed = true; })
+    .finally(() => { pending--; syncText(); setTimeout(pull, 1200); });
+}
+function pull(){
+  if (!url || pending) { syncText(); return; }
+  fetch(url + '?t=' + PIN + '&_=' + Date.now()).then(r => r.json()).then(d => {
+    if (!d || !d.ok) throw 0;
+    if (pending) return;
+    state.checks = d.checks || {}; state.added = d.added || [];
+    save(); lastOk = Date.now(); failed = false; render(); syncText();
+  }).catch(() => { failed = true; syncText(); });
+}
+$('#sbtn').onclick = () => {
+  const v = $('#surl').value.trim();
+  if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(v)){ toast('That link should end in /exec'); return; }
+  url = v; LS.set('url', v);
+  // push anything saved on this phone up to the sheet once
+  Object.entries(state.checks).forEach(([n, c]) => send({ k:'chk', n, on:true, by:c.by }));
+  state.added.forEach(a => send({ k:'add', n:a.n, y:a.y, by: who }));
+  if (!Object.keys(state.checks).length && !state.added.length) pull();
+  toast('Connected');
+};
+
+function init(){
+  const days = Math.max(0, Math.ceil((DEADLINE - new Date()) / 86400000));
+  $('#days').textContent = days;
+  renderWho(); render(); syncText(); pull();
+  setInterval(pull, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
+}
+</script>
+</body>
+</html>

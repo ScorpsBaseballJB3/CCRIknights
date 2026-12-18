@@ -326,7 +326,7 @@ function pull(){
 $('#sbtn').onclick = () => {
   const v = $('#surl').value.trim();
   if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(v)){ toast('That link should end in /exec'); return; }
-  url = v; LS.set('url', v);
+  url = v; LS.set('url', v); LS.set('pushed_'+v, true);
   // push anything saved on this phone up to the sheet once
   Object.entries(state.checks).forEach(([n, c]) => send({ k:'chk', n, on:true, by:c.by }));
   state.added.forEach(a => send({ k:'add', n:a.n, y:a.y, by: who }));
@@ -337,7 +337,15 @@ $('#sbtn').onclick = () => {
 function init(){
   const days = Math.max(0, Math.ceil((DEADLINE - new Date()) / 86400000));
   $('#days').textContent = days;
-  renderWho(); render(); syncText(); pull();
+  renderWho(); render(); syncText();
+  // first time this phone connects to the sheet: send up anything checked before the sheet was hooked up
+  if (url && !LS.get('pushed_'+url, false)){
+    LS.set('pushed_'+url, true);
+    const ch = Object.entries(state.checks), ad = state.added.slice();
+    ch.forEach(([n, c]) => send({ k:'chk', n, on:true, by:c.by }));
+    ad.forEach(a => send({ k:'add', n:a.n, y:a.y, by: who }));
+    if (!ch.length && !ad.length) pull();
+  } else pull();
   setInterval(pull, 30000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
 }

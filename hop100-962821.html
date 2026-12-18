@@ -149,6 +149,13 @@ h1 b{color:var(--gold)}
   </div>
 
   <div class="card">
+    <h2>Upload a video</h2>
+    <div class="muted">Got a clip? Put it in the shared folder so everything's in one spot. Rename it to the player's name.</div>
+    <button class="btn" id="upbtn" style="margin-top:10px">⬆ Upload a video</button>
+    <div class="muted" style="margin-top:8px;font-size:13px">In Drive: tap <b>+</b> → <b>Upload</b> → <b>Photos</b> → pick the video.</div>
+  </div>
+
+  <div class="card">
     <h2>Message to send</h2>
     <div class="muted">Tap copy, then paste it in a text to each guy.</div>
     <div class="msg" id="msg"></div>
@@ -181,6 +188,8 @@ h1 b{color:var(--gold)}
 // Paste the Apps Script Web app link here (ends in /exec). Until then the page saves on each phone only.
 const SCRIPT = '';
 const PIN = '0321';
+// Shared Google Drive folder for the clips ("HOP 100 Videos"). Paste its share link here.
+const DRIVE = '';
 const DEADLINE = new Date(2027, 2, 3);
 
 // Former players since Coach Hop took over (2022). Years = seasons found. 2022 and 2026 rosters from Presto added Dec 18.
@@ -227,6 +236,11 @@ $('#copy').onclick = async () => {
   try { await navigator.clipboard.writeText(t); }
   catch(e){ const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
   toast('Copied. Paste it in a text');
+};
+
+$('#upbtn').onclick = () => {
+  if (!DRIVE){ toast('Upload folder coming soon'); return; }
+  window.open(DRIVE, '_blank');
 };
 
 // ---------- who ----------

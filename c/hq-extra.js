@@ -80,7 +80,7 @@ $('#hqnotes').onclick=function(){var local=ls("hq_notes")||"";
 /* ---------- Scorps schedule data (same as the coach page) ---------- */
 var KIDS=[["Ryan Campion","7:00","10:00",1],["Cam Carlisle","5:30","8:30"],["Cam Cote","5:30","8:30"],["Clark Davis","7:00","8:30"],["Tyler Doucet","7:00","10:00"],["Maddux Fredericks","7:00","8:30"],["Liam Kelley","7:00","10:00"],["Andrew Knychalski","5:30","8:30"],["Nick Miller","7:00","10:00"],["Colby Paré","5:30","10:00"],["Kenny Pirches","5:30","8:30"],["Eli Sydney","5:30","8:30",1],["Cullen Tesa","7:00","10:00"]];
 var PEN_N={"2026-12-30":15,"2027-01-06":15,"2027-01-13":20,"2027-01-20":20,"2027-01-27":20,"2027-02-03":25,"2027-02-10":25,"2027-02-17":30,"2027-02-24":30,"2027-03-03":20};
-var PEN_ORD=[["Cote","6:00","Sydney"],["Knychalski","6:08","Sydney"],["Pirches","6:15"],["Paré","6:25"],["Carlisle","6:35"],["Kelley","7:35"],["Miller","7:45"],["Davis","7:55"],["Fredericks","8:05","Campion"],["Tesa","8:15","Campion"],["Doucet","8:25","Campion"]];
+var PEN_ORD=[["Cote","6:00","Sydney"],["Knychalski","6:08","Sydney"],["Pirches","6:15"],["Paré","6:25"],["Carlisle","6:35"],["Davis","7:35"],["Miller","7:45"],["Kelley","7:55"],["Fredericks","8:05","Campion"],["Tesa","8:15","Campion"],["Doucet","8:25","Campion"]];
 var dow=NOW.getDay(),isSess=TODAY>="2026-11-04"&&TODAY<="2027-03-06"&&(dow===3||dow===6);
 function at(hm){var p=hm.split(":"),d=new Date(NOW);var h=+p[0];if(dow===3&&h<12)h+=12;d.setHours(h,+p[1],0,0);return d}
 var SLOTS=dow===3?[["Group 1","5:30","7:00"],["Group 2","7:00","8:30"]]:[["Group 1","8:30","10:00"],["Group 2","10:00","11:30"]];
